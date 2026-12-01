@@ -86,23 +86,11 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                 style={{ "--i": project.featured ? 0 : index - 1 } as React.CSSProperties}
               >
                 {project.featured && <span className="badge project-flag">{content.featuredBadge}</span>}
-                {project.featured ? (
-                  <>
-                    <div className="project-copy">
-                      {copy}
-                      {facts}
-                      {links}
-                    </div>
-                    {visual}
-                  </>
-                ) : (
-                  <>
-                    {copy}
-                    {visual}
-                    {facts}
-                    {links}
-                  </>
-                )}
+                {/* Same order everywhere (copy, visual, stats, links); the featured card arranges it in two columns on wide screens. */}
+                {copy}
+                {visual}
+                {facts}
+                {links}
               </article>
             );
           })}

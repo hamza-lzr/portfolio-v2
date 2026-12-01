@@ -4,6 +4,7 @@ import type { Language, PortfolioContent } from "../content";
 import { ui } from "../ui";
 import { CommandPalette } from "./CommandPalette";
 import { HeroArt } from "./HeroArt";
+import { PaletteLauncher } from "./PaletteLauncher";
 import { ShortcutHint } from "./ShortcutHint";
 
 export function Hero({ lang, content, altHref }: { lang: Language; content: PortfolioContent; altHref: string }) {
@@ -34,6 +35,9 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
             <span key={item}>{item}</span>
           ))}
         </p>
+        <div className="hero-launcher enter" style={{ "--d": 4 } as React.CSSProperties}>
+          <PaletteLauncher label={t.palette.placeholder} />
+        </div>
         <div className="hero-palette enter" style={{ "--d": 5 } as React.CSSProperties}>
           <ShortcutHint lang={lang} />
           <CommandPalette lang={lang} anchorBase="" altHref={altHref} variant="inline" demo />

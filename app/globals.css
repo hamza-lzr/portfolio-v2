@@ -1144,6 +1144,29 @@ svg.lucide {
   gap: 6px;
 }
 
+.palette-close-icon {
+  display: none;
+}
+
+@media (hover: none) {
+  .palette-close {
+    min-width: 32px;
+    height: 32px;
+  }
+  .palette-close-label {
+    display: none;
+  }
+  .palette-close-icon {
+    display: block;
+  }
+}
+
+@media (max-width: 400px) {
+  .palette-item-kind {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .palette-item-subtitle,
   .palette-keys .palette-key-nav {
@@ -1236,10 +1259,32 @@ svg.lucide {
 .project--featured {
   grid-column: 1 / -1;
   grid-row: auto;
-  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "copy visual"
+    "facts visual"
+    "links visual";
+  column-gap: 48px;
+  row-gap: 24px;
+  align-content: center;
+}
+
+/* Named areas only where the two-column layout exists; below that the DOM order is the layout. */
+@media (min-width: 961px) {
+  .project--featured > .project-copy {
+    grid-area: copy;
+  }
+  .project--featured > .project-visual {
+    grid-area: visual;
+    align-self: center;
+  }
+  .project--featured > .facts {
+    grid-area: facts;
+  }
+  .project--featured > .project-links {
+    grid-area: links;
+  }
 }
 
 .project-copy {
@@ -1589,7 +1634,8 @@ svg.lucide {
 @media (max-width: 960px) {
   .project--featured {
     grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-rows: none;
+    grid-template-areas: none;
   }
 }
 
@@ -2447,5 +2493,358 @@ details.role[open] .role-chevron {
   .js-reveal [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Phones (≤ 640px): a dedicated layout, not a squeezed desktop one
+   ========================================================================== */
+.hero-launcher {
+  display: none;
+}
+
+.palette-launcher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), var(--shadow-inset-line), rgba(0, 0, 0, 0.35) 0 12px 32px;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--color-muted);
+  font-size: 15px;
+  text-align: left;
+}
+
+.palette-launcher span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-gap: 72px;
+  }
+
+  /* Touch targets: at least 44px tall for every control in the page body. */
+  .btn,
+  .btn-sm {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+  .text-link,
+  .study-back {
+    min-height: 44px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+  .email-field a {
+    padding: 12px 0;
+  }
+
+  /* Nav */
+  .nav {
+    height: 56px;
+    padding: 0 8px 0 14px;
+  }
+  .palette-trigger,
+  .lang-link {
+    height: 40px;
+    min-width: 40px;
+  }
+  .palette-trigger {
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--color-mist);
+  }
+
+  /* Metadata strips: no pipe separators once they wrap. */
+  .meta-strip {
+    gap: 4px 14px;
+  }
+  .meta-strip > * + *::before {
+    display: none;
+  }
+
+  /* Hero: left-aligned, full-width actions, search field instead of the inline palette. */
+  .hero {
+    padding-top: 128px;
+  }
+  .hero-inner {
+    align-items: stretch;
+    text-align: left;
+  }
+  .hero h1 {
+    margin-top: 20px;
+    font-size: clamp(34px, 10.8vw, 44px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .hero-summary {
+    max-width: none;
+    margin-top: 20px;
+    font-size: 17px;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 28px;
+  }
+  .hero .meta-strip {
+    justify-content: flex-start;
+    margin-top: 20px;
+  }
+  .hero-palette {
+    display: none;
+  }
+  .hero-launcher {
+    display: block;
+    margin-top: 40px;
+  }
+
+  /* Section heads */
+  .section-head {
+    margin-bottom: 28px;
+  }
+  .section-title {
+    margin-top: 12px;
+    font-size: 34px;
+  }
+
+  /* Flatter cards: less nesting, more room for content. */
+  .card,
+  .project {
+    padding: 20px;
+  }
+  .project {
+    row-gap: 20px;
+  }
+  .project-flag {
+    position: static;
+    justify-self: start;
+    order: -1;
+  }
+  .project--featured .project-flag {
+    display: inline-flex;
+  }
+  .project h3,
+  .project--featured h3 {
+    font-size: 24px;
+  }
+  .diagram {
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .diagram::before {
+    display: none;
+  }
+  .node {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .project-links .btn {
+    flex: 1;
+  }
+}
+
+/* Stacked migration diagram: the arrow points down and the gap stays tight. */
+@media (max-width: 520px) {
+  .migration {
+    gap: 10px;
+  }
+  .migration-arrow {
+    padding-top: 0;
+  }
+  .migration-arrow::before,
+  .migration-arrow::after {
+    width: 24px;
+  }
+  .migration-arrow svg {
+    animation: nudge-down 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge-down {
+  0%,
+  100% {
+    transform: rotate(90deg) translateX(-2px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: rotate(90deg) translateX(2px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+
+  /* Experience: logo beside the title, details at full width. */
+  .timeline {
+    padding: 4px;
+  }
+  .role-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    padding: 16px 12px;
+  }
+  .role-row .logo-tile {
+    width: 56px;
+    height: 28px;
+    padding: 3px 6px;
+    margin-top: 2px;
+  }
+  .role-main h3 {
+    font-size: 15px;
+  }
+  .role-body,
+  .role > p.role-body {
+    padding: 4px 12px 20px !important;
+  }
+  .role-points li {
+    font-size: 15px;
+  }
+  .role-divider {
+    margin: 0 12px;
+  }
+
+  /* Writing */
+  .writing-card {
+    padding: 24px 20px;
+    gap: 24px;
+  }
+  .writing-quote {
+    display: none;
+  }
+  .writing-side,
+  .writing-side > div {
+    width: 100%;
+  }
+  .writing-side .btn {
+    width: 100%;
+  }
+
+  /* About + stack: icon sits beside the title instead of above it. */
+  .about-bio {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+  .about-fact {
+    padding: 16px;
+  }
+  .stack-title {
+    margin-top: 64px;
+    margin-bottom: 20px;
+  }
+  .stack-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+  .stack-card .icon-circle--lg {
+    width: 40px;
+    height: 40px;
+  }
+  .stack-card .icon-circle svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+  .stack-card > p,
+  .stack-card > .badge-list {
+    grid-column: 1 / -1;
+  }
+  .stack-card .badge-list {
+    padding-top: 0;
+  }
+
+  /* Contact: full-width actions, no ragged centered buttons. */
+  .contact h2 {
+    font-size: 44px;
+  }
+  .email-field {
+    margin-top: 32px;
+    max-width: none;
+  }
+  .contact-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .contact-actions + .contact-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .contact .meta-strip {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .footer-links {
+    gap: 0 4px;
+    margin-left: -12px;
+  }
+
+  /* Case studies */
+  .study-hero {
+    padding-top: 120px;
+  }
+  .study-head {
+    margin-top: 24px;
+  }
+  .study-head h1 {
+    font-size: 40px;
+  }
+  .study-lead {
+    font-size: 17px;
+  }
+  .study-head .btn {
+    width: 100%;
+  }
+  .study-facts {
+    margin-top: 40px;
+  }
+  .study-section h2 {
+    font-size: 22px;
+  }
+  .flow {
+    gap: 12px;
+  }
+  .flow-step {
+    padding: 14px;
+    border-radius: 10px;
+  }
+  .flow-step:not(:last-child)::after {
+    bottom: -12px;
+    height: 12px;
+  }
+  .source-links {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .next-study {
+    margin-top: 0;
   }
 }

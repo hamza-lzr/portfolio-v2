@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CornerDownLeft, Search } from "lucide-react";
+import { CornerDownLeft, Search, X } from "lucide-react";
 import type { Language } from "../content";
 import { buildPaletteItems, filterItems, groupOrder, type PaletteItem } from "../lib/palette-items";
 import { rememberLanguage } from "../lib/language";
@@ -220,8 +220,9 @@ export function CommandPalette({
           enterKeyHint="go"
         />
         {variant === "dialog" && (
-          <button type="button" className="kbd" onClick={onDone} aria-label={t.close}>
-            esc
+          <button type="button" className="kbd palette-close" onClick={onDone} aria-label={t.close}>
+            <span className="palette-close-label">esc</span>
+            <X size={12} className="palette-close-icon" aria-hidden="true" />
           </button>
         )}
       </div>
