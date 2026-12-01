@@ -25,7 +25,7 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
           <p className="status-pill enter">
             <span className="status-dot" aria-hidden="true" />
             <span className="status-label">{content.contact.availabilityLabel}</span>
-            {content.personalInfo.availability}
+            <span className="status-text">{content.personalInfo.availability}</span>
           </p>
           <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
             {statement.action} {statement.object}

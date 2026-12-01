@@ -45,7 +45,6 @@ export function Contact({ lang, content, className = "" }: { lang: Language; con
         <p className="meta-strip">
           <span>{t.resumesFormat}</span>
           <span>{personalInfo.location}</span>
-          <span>{personalInfo.availability}</span>
         </p>
       </div>
     </section>
