@@ -18,6 +18,9 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
   const [open, setOpen] = useState(false);
   // A fresh palette (empty query, first row) each time the dialog opens.
   const [session, setSession] = useState(0);
+  // Touch and mouse users should not see a focus ring on the trigger once the menu closes
+  // (iOS Safari draws one when the dialog hands focus back); keyboard users keep it.
+  const openedByPointer = useRef(false);
 
   const show = useCallback(() => {
     const dialog = dialogRef.current;
@@ -117,6 +120,7 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
             <button
               type="button"
               className="palette-trigger"
+              onPointerDown={() => (openedByPointer.current = true)}
               onClick={show}
               aria-haspopup="dialog"
               aria-keyshortcuts={isApple ? "Meta+K" : "Control+K"}
@@ -151,7 +155,11 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
         ref={dialogRef}
         className="palette-dialog"
         aria-label={t.palette.title}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          if (openedByPointer.current && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+          openedByPointer.current = false;
+        }}
         onClick={event => {
           if (event.target === event.currentTarget) close();
         }}

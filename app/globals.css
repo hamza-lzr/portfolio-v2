@@ -1464,11 +1464,11 @@ svg.lucide {
   border-style: dashed;
 }
 
+/* A real border, not an outline: Safari before 16.4 draws outlines with square corners. */
 .node--dashed {
   background: transparent;
   box-shadow: none;
-  outline: 1px dashed rgba(255, 255, 255, 0.2);
-  outline-offset: -1px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
 }
 
 .migration {
@@ -3628,5 +3628,37 @@ details.role[open] .role-chevron {
   }
   .status-text {
     flex-basis: 100%;
+  }
+}
+
+/* Phones: the hero entrance rises and fades without a blur filter, which real mobile GPUs render slowly. */
+@media (max-width: 640px) {
+  .enter {
+    animation-name: enter-light;
+    animation-duration: 600ms;
+    animation-delay: calc(var(--d, 0) * 60ms + 40ms);
+  }
+  .enter--solid {
+    animation-name: enter-light-solid;
+  }
+}
+
+@keyframes enter-light {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-light-solid {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
   }
 }
