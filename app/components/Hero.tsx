@@ -22,7 +22,11 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
       <HeroParallax />
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow enter">{t.heroEyebrow}</p>
+          <p className="status-pill enter">
+            <span className="status-dot" aria-hidden="true" />
+            <span className="status-label">{content.contact.availabilityLabel}</span>
+            {content.personalInfo.availability}
+          </p>
           <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
             {statement.action} {statement.object}
             <span className="hero-title">{content.hero.title}</span>

@@ -9,7 +9,6 @@ export const ui = {
     menu: "Menu",
     switchLanguage: "Lire en français",
     switchLanguageShort: "FR",
-    heroEyebrow: "Software engineer · Casablanca",
     palette: {
       placeholder: "Search projects, sections, actions…",
       title: "Command menu",
@@ -56,7 +55,6 @@ export const ui = {
     menu: "Menu",
     switchLanguage: "Read in English",
     switchLanguageShort: "EN",
-    heroEyebrow: "Ingénieur logiciel · Casablanca",
     palette: {
       placeholder: "Rechercher projets, sections, actions…",
       title: "Menu de commandes",

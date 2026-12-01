@@ -227,7 +227,7 @@ export function CommandPalette({
           </button>
         )}
       </div>
-      <div ref={listRef} id={listId} role="listbox" aria-label={t.title} className="palette-list">
+      <div ref={listRef} id={listId} role="listbox" aria-label={t.title} className="palette-list" tabIndex={-1}>
         {visible.length === 0 && <p className="palette-empty">{t.empty}</p>}
         {groupOrder.map(group => {
           const groupItems = visible.filter(item => item.group === group);

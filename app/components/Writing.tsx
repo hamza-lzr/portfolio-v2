@@ -7,6 +7,8 @@ import { SectionHead } from "./SectionHead";
 export function Writing({ lang }: { lang: Language }) {
   const content = writingContent[lang];
   const t = ui[lang].writing;
+  // "13 min read" / "13 min de lecture": the number becomes the large figure, the rest its label.
+  const [, minutes = "", minutesLabel = content.readingTime] = content.readingTime.match(/^(\d+)\s*(.*)$/) ?? [];
   return (
     <section className="section" id="writing" aria-labelledby="writing-title">
       <div className="shell">
@@ -26,15 +28,13 @@ export function Writing({ lang }: { lang: Language }) {
             <p className="summary">{content.summary}</p>
           </div>
           <div className="writing-side">
-            <p className="writing-quote" aria-hidden="true">
-              <span className="prompt">$</span> docker compose up<br />
-              <span className="prompt">$</span> grep -r &quot;calcul&quot; legacy/<br />
-              <span className="prompt">&gt;</span> {lang === "fr" ? "comprendre avant de générer" : "understand before generating"}
+            <p className="writing-stat">
+              <span className="writing-stat-value">{minutes}</span>
+              <span className="writing-stat-label">{minutesLabel}</span>
             </p>
             <div>
               <p className="meta-strip" style={{ color: "#b08f8f" }}>
                 <time dateTime={publication.date}>{content.dateLabel}</time>
-                <span>{content.readingTime}</span>
                 <span>{content.languageLabel}</span>
               </p>
               <a

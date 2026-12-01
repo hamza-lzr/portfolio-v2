@@ -41,6 +41,7 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                     <strong>{project.company}</strong>
                     {project.client && `${content.clientPrefix} ${project.client}`}
                   </span>
+                  {project.featured && <span className="badge project-flag">{content.featuredBadge}</span>}
                 </div>
                 <h3 id={`project-${project.slug}-title`}>{project.name}</h3>
                 <p className="project-desc">{project.description}</p>
@@ -87,7 +88,6 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                 style={{ "--i": project.featured ? 0 : index - 1 } as React.CSSProperties}
               >
                 {project.featured && <span className="beam" aria-hidden="true" />}
-                {project.featured && <span className="badge project-flag">{content.featuredBadge}</span>}
                 {/* Same order everywhere (copy, visual, stats, links); the featured card arranges it in two columns on wide screens. */}
                 {copy}
                 {visual}

@@ -59,6 +59,20 @@ export function Reveal() {
     );
     counters.forEach(el => countObserver.observe(el));
 
+    // Motion budget: .seen (permanent) lets a card's beam make its single orbit;
+    // .in-view (toggled) runs diagram effects only while they are on screen.
+    const motionTargets = Array.from(document.querySelectorAll<HTMLElement>(".project, .writing-card, .study-visual"));
+    const motionObserver = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          entry.target.classList.toggle("in-view", entry.isIntersecting);
+          if (entry.isIntersecting) entry.target.classList.add("seen");
+        }
+      },
+      { threshold: 0.35 },
+    );
+    motionTargets.forEach(el => motionObserver.observe(el));
+
     // Cursor spotlight: cards read the pointer position from --mx / --my.
     const onPointer = (event: PointerEvent) => {
       const card = (event.target as Element | null)?.closest<HTMLElement>(".card");
@@ -75,6 +89,7 @@ export function Reveal() {
     return () => {
       observer.disconnect();
       countObserver.disconnect();
+      motionObserver.disconnect();
       document.removeEventListener("pointermove", onPointer);
       window.removeEventListener("hashchange", onHash);
     };

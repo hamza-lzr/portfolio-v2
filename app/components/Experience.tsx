@@ -24,6 +24,7 @@ function RoleRow({ item, current, nowLabel, expandable }: { item: ExperienceItem
           <span className="role-company">{item.company}</span> · {item.location}
         </p>
         <p className="role-dates-inline">{item.dates}</p>
+        <p className="role-headline">{item.headline}</p>
       </span>
       <span className="role-side">
         <span className="role-dates">{item.dates}</span>
@@ -49,13 +50,13 @@ export function Experience({ lang, content, nowLabel }: { lang: Language; conten
               <li key={`${item.company}-${item.dates}`}>
                 {index > 0 && <div className="role-divider" aria-hidden="true" />}
                 {expandable ? (
-                  <details className="role" open={index === 1}>
+                  // Collapsed by default: every row already shows its one-line summary.
+                  <details className="role">
                     <summary className="role-row">
                       <RoleRow item={item} current={current} nowLabel={nowLabel} expandable />
                     </summary>
                     <div className="role-body">
                       <div>
-                        <p style={{ color: "var(--color-mist)", marginBottom: 16 }}>{item.headline}</p>
                         <ul className="role-points">
                           {item.achievements.map(point => (
                             <li key={point}>{point}</li>
@@ -79,9 +80,6 @@ export function Experience({ lang, content, nowLabel }: { lang: Language; conten
                     <div className="role-row">
                       <RoleRow item={item} current={current} nowLabel={nowLabel} expandable={false} />
                     </div>
-                    <p className="role-body" style={{ display: "block", paddingTop: 0, paddingBottom: 16, color: "var(--color-ash)", fontSize: 15 }}>
-                      {item.headline}
-                    </p>
                   </div>
                 )}
               </li>
