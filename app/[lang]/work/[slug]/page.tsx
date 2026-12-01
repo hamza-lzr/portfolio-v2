@@ -176,6 +176,14 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                   <p className="eyebrow">04</p>
                   <h2 id="verification-title">{study.verification.title}</h2>
                   <p>{study.verification.text}</p>
+                  <ul className="proof-list">
+                    {study.proof.map(item => (
+                      <li key={item}>
+                        <Check size={16} aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                   {sourceLinks.length > 0 && (
                     <nav className="source-links" aria-label={t.source} style={{ marginTop: 24 }}>
                       {sourceLinks.map(link => (
@@ -190,10 +198,10 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                 </section>
               </div>
 
-              <aside className="boundary" data-reveal>
+              <div className="boundary" role="note" data-reveal>
                 <Info size={16} aria-hidden="true" />
                 <p>{study.boundary}</p>
-              </aside>
+              </div>
 
               {nextProject && (
                 <a className="card card--lg next-study" href={`/${lang}/work/${nextSlug}`} data-reveal>

@@ -47,7 +47,8 @@ export function CommandPalette({
   variant,
   onDone,
   autoFocus = false,
-}: PaletteProps & { variant: "inline" | "dialog"; onDone?: () => void; autoFocus?: boolean }) {
+  demo = false,
+}: PaletteProps & { variant: "inline" | "dialog"; onDone?: () => void; autoFocus?: boolean; demo?: boolean }) {
   const t = ui[lang].palette;
   const router = useRouter();
   const baseId = useId();
@@ -69,6 +70,51 @@ export function CommandPalette({
   useEffect(() => {
     if (autoFocus) inputRef.current?.focus();
   }, [autoFocus]);
+
+  // One-time demo: the first time the palette scrolls into view, type a query, show the result, then clear it.
+  // Any interaction with the palette cancels it.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const demoTimers = useRef<number[]>([]);
+  const demoRunning = useRef(false);
+  const stopDemo = () => {
+    demoTimers.current.forEach(window.clearTimeout);
+    demoTimers.current = [];
+    if (demoRunning.current) {
+      demoRunning.current = false;
+      setQuery("");
+      setActive(0);
+    }
+  };
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!demo || !root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const word = "badge";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        demoRunning.current = true;
+        const at = (delay: number, fn: () => void) => demoTimers.current.push(window.setTimeout(fn, delay));
+        let time = 700;
+        for (let i = 1; i <= word.length; i++) {
+          at((time += 110), () => setQuery(word.slice(0, i)));
+        }
+        at((time += 1800), () => {});
+        for (let i = word.length - 1; i >= 0; i--) {
+          at((time += 45), () => setQuery(word.slice(0, i)));
+        }
+        at(time + 10, () => {
+          demoRunning.current = false;
+        });
+      },
+      { threshold: 0.7 },
+    );
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      demoTimers.current.forEach(window.clearTimeout);
+    };
+  }, [demo]);
 
   useEffect(() => {
     if (!toast) return;
@@ -148,7 +194,7 @@ export function CommandPalette({
   const listId = `${baseId}-list`;
 
   return (
-    <div className="window palette" data-variant={variant}>
+    <div className="window palette" data-variant={variant} ref={rootRef} onPointerDown={stopDemo} onFocusCapture={stopDemo}>
       <div className="palette-search">
         <Search size={18} aria-hidden="true" />
         <input

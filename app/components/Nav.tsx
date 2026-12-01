@@ -47,6 +47,42 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
     };
   }, [show, close]);
 
+  // Scroll-spy: highlight the section in view and slide the indicator under its link.
+  const listRef = useRef<HTMLUListElement>(null);
+  const indicatorRef = useRef<HTMLLIElement>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (anchorBase) return; // case studies link back to the homepage instead
+    const ids = ["projects", "experience", "writing", "about", "contact"];
+    const sections = ids.map(id => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const visible = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        const best = ids.find(id => (visible.get(id) ?? 0) > 0) ?? null;
+        setActiveId(best);
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.01] },
+    );
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, [anchorBase]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const indicator = indicatorRef.current;
+    if (!list || !indicator) return;
+    const link = activeId ? list.querySelector<HTMLElement>(`a[href$="#${activeId}"]`) : null;
+    if (!link) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    indicator.style.width = `${link.offsetWidth}px`;
+    indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+    indicator.style.opacity = "1";
+  }, [activeId]);
+
   const links = [
     { name: t.nav.work, href: `${anchorBase}#projects` },
     { name: t.nav.experience, href: `${anchorBase}#experience` },
@@ -66,10 +102,13 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
             Hamza Lazaar
           </a>
           <nav aria-label="Primary">
-            <ul className="nav-links">
+            <ul className="nav-links" ref={listRef}>
+              <li className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
               {links.map(link => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.name}</a>
+                  <a href={link.href} aria-current={activeId && link.href.endsWith(`#${activeId}`) ? "true" : undefined}>
+                    {link.name}
+                  </a>
                 </li>
               ))}
             </ul>

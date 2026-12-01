@@ -36,7 +36,7 @@ export function ProjectDiagram({ project }: { project: ProjectItem }) {
               <span>{a.api}</span>
             </div>
           </div>
-          <div className="migration-db">
+          <div className="migration-db signal">
             <Database size={15} aria-hidden="true" />
             {a.database}
           </div>
@@ -67,7 +67,7 @@ export function ProjectDiagram({ project }: { project: ProjectItem }) {
         <div className="spaces-bus">
           <div className="spaces-connector" aria-hidden="true" />
           <div className="spaces-stack">
-            <div className="node">
+            <div className="node signal">
               <Server size={16} aria-hidden="true" />
               <span>{visual.api}</span>
             </div>

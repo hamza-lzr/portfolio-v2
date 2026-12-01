@@ -1,3 +1,4 @@
+import type React from "react";
 import { Database, GraduationCap, Languages, LayoutPanelLeft, Server } from "lucide-react";
 import type { Language, PortfolioContent } from "../content";
 import { ui } from "../ui";
@@ -21,7 +22,7 @@ export function About({ lang, content }: { lang: Language; content: PortfolioCon
               ))}
             </ul>
           </div>
-          <div className="about-facts" data-reveal>
+          <div className="about-facts" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
             <div className="card about-fact">
               <span className="icon-circle" aria-hidden="true"><GraduationCap size={20} /></span>
               <div>
@@ -46,7 +47,7 @@ export function About({ lang, content }: { lang: Language; content: PortfolioCon
           {skills.categories.map((category, index) => {
             const Icon = stackIcons[index] ?? Server;
             return (
-              <article key={category.category} className="card stack-card" data-reveal>
+              <article key={category.category} className="card stack-card" data-reveal style={{ "--i": index } as React.CSSProperties}>
                 <span className="icon-circle icon-circle--lg" aria-hidden="true"><Icon size={22} /></span>
                 <h4>{category.category}</h4>
                 {category.description && <p>{category.description}</p>}
