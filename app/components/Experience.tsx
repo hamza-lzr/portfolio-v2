@@ -8,6 +8,7 @@ const logoFor: Record<string, CompanyLogo | undefined> = {
   "VOID Agency": "void",
   "Royal Air Maroc": "royal-air-maroc",
   "Ralydev Technology": "ralydev",
+  "Perenity Software": "perenity",
 };
 
 function RoleRow({ item, current, nowLabel, expandable }: { item: ExperienceItem; current: boolean; nowLabel: string; expandable: boolean }) {

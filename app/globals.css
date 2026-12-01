@@ -469,6 +469,12 @@ svg.lucide {
 }
 
 /* A red-on-white wordmark: give it the light Mist surface it was drawn for. */
+/* Perenity's navy-and-blue wordmark is drawn for light backgrounds too. */
+.logo-tile[data-company="perenity"] {
+  padding: 6px 10px;
+  background: var(--color-mist);
+}
+
 .logo-tile[data-company="royal-air-maroc"] {
   padding: 5px 8px;
   background: var(--color-mist);

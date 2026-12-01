@@ -34,4 +34,5 @@ export const companyLogos = {
   void: "/images/companies/void.webp",
   "royal-air-maroc": "/images/companies/royal-air-maroc.webp",
   ralydev: "/images/companies/ralydev.webp",
+  perenity: "/images/companies/perenity.svg",
 } as const;
