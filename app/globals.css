@@ -2017,7 +2017,8 @@ details.role[open] .role-chevron {
   color: var(--color-pure-white);
 }
 
-.about-fact span {
+/* Text lines only: the icon circle is a span too and must keep its centering flex layout. */
+.about-fact div > span {
   display: block;
   font-size: 14px;
   color: var(--color-ash);
