@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Démonstration du projet de gestion de badges de Hamza Lazaar. Données entièrement fictives." />
+    <title>E-badges — Démo portfolio | Hamza Lazaar</title>
+    <script type="module" crossorigin src="./assets/demo-CE0LwzTQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/demo-DUPY3Kc5.css">
+    <style>
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/roboto-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/roboto-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/roboto-latin-700-normal.woff2") format("woff2"); }
+      .portfolio-demo-guide {
+        align-items: center;
+        background: #181818;
+        color: #fff;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+        padding: 8px 24px;
+      }
+      .portfolio-demo-guide a {
+        align-items: center;
+        color: #fff;
+        display: inline-flex;
+        min-height: 44px;
+        text-underline-offset: 4px;
+      }
+      .portfolio-demo-guide a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      .portfolio-demo-guide p { color: #e3e3e3; flex: 1 1 260px; font-size: 14px; margin: 0; }
+      .demo-mobile-hint { display: none; }
+      @media (max-width: 639px) { .portfolio-demo-guide { padding-inline: 16px; } }
+      /* Flow below the guide, rather than overlapping it with a fixed sidebar. */
+      #root { display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+      #root > .demo-notice { grid-column: 1 / -1; position: static; }
+      #root > .demo-sidebar { position: sticky; top: 0; bottom: auto; align-self: start; height: 100svh; overflow-y: auto; }
+      #root > .demo-workspace { margin-left: 0; min-width: 0; }
+      .demo-notice button, .demo-sidebar nav a, .demo-workspace .btn { min-height: 44px; }
+      .demo-workspace .form-control, .demo-workspace .form-select { min-height: 44px; }
+      @media (max-width: 767px) {
+        #root { display: block; }
+        #root > .demo-sidebar { position: static; height: auto; }
+        .demo-workspace .form-control, .demo-workspace .form-select { font-size: 16px; }
+        .portfolio-demo-guide p { flex-basis: 100%; }
+        .demo-notice { flex-wrap: wrap; }
+        .demo-mobile-hint { display: block; margin-top: 6px; font-size: 12px; color: #c5c5c5; }
+        .demo-workspace .input-group:has(input[type="date"]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .demo-workspace .input-group:has(input[type="date"]) > .input-group-text { border: 0; background: transparent; justify-content: center; padding: 0; }
+        .demo-workspace .input-group:has(input[type="date"]) > .input-group-text:first-child { display: none; }
+        .demo-workspace .input-group input[type="date"] { width: 100%; min-width: 0; margin-left: 0 !important; border-radius: 8px !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        .demo-workspace .dashboard-card:hover, .demo-workspace .stat-card:hover, .demo-workspace .request-table-row:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="portfolio-guide" class="portfolio-demo-guide" aria-label="Guide de la démo">
+      <a id="demo-return" href="/fr/work/airport-badges">← Retour à l’étude de cas</a>
+      <p><span id="demo-tip">Approuvez la première demande de badge pour ouvrir le formulaire.</span><span id="demo-swipe" class="demo-mobile-hint">Faites défiler le tableau horizontalement pour voir les actions.</span></p>
+      <a id="demo-requests" href="#/admin/requests">Voir les demandes →</a>
+    </nav>
+    <div id="root"></div>
+    <script>
+      if (new URLSearchParams(location.search).get('lang') === 'en') {
+        const guide = document.getElementById('portfolio-guide');
+        const returnLink = document.getElementById('demo-return');
+        guide.lang = 'en';
+        guide.setAttribute('aria-label', 'Demo guide');
+        returnLink.href = '/en/work/airport-badges';
+        returnLink.textContent = '← Back to case study';
+        document.getElementById('demo-tip').textContent = 'Approve the first badge request (Approuver) to open the badge form.';
+        document.getElementById('demo-swipe').textContent = 'Swipe the table sideways to see the actions.';
+        document.getElementById('demo-requests').textContent = 'Open requests →';
+      }
+      if (new URLSearchParams(location.search).get('return') === 'alt') {
+        const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
+        document.getElementById('demo-return').href = `/alt/${lang}/work/airport-badges`;
+      }
+    </script>
+  </body>
+</html>

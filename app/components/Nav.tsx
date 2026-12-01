@@ -1,0 +1,133 @@
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Command, FileDown, Search } from "lucide-react";
+import type { Language } from "../content";
+import { homePath } from "../lib/paths";
+import { rememberLanguage } from "../lib/language";
+import { useIsApple } from "../lib/platform";
+import { cvFiles, ui } from "../ui";
+import { CommandPalette, type PaletteProps } from "./CommandPalette";
+
+export const OPEN_PALETTE_EVENT = "palette:open";
+
+export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
+  const t = ui[lang];
+  const isApple = useIsApple();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  // A fresh palette (empty query, first row) each time the dialog opens.
+  const [session, setSession] = useState(0);
+
+  const show = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    setSession(n => n + 1);
+    setOpen(true);
+    dialog.showModal();
+  }, []);
+
+  const close = useCallback(() => {
+    dialogRef.current?.close();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialogRef.current?.open) close();
+        else show();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener(OPEN_PALETTE_EVENT, show);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_PALETTE_EVENT, show);
+    };
+  }, [show, close]);
+
+  const links = [
+    { name: t.nav.work, href: `${anchorBase}#projects` },
+    { name: t.nav.experience, href: `${anchorBase}#experience` },
+    { name: t.nav.writing, href: `${anchorBase}#writing` },
+    { name: t.nav.about, href: `${anchorBase}#about` },
+    { name: t.nav.contact, href: `${anchorBase}#contact` },
+  ];
+  const other: Language = lang === "fr" ? "en" : "fr";
+
+  return (
+    <>
+      <a className="skip-link" href="#content">{t.skipLink}</a>
+      <div className="nav-wrap">
+        <header className="nav">
+          <a className="brand" href={homePath(lang)} aria-label="Hamza Lazaar — home">
+            <span className="brand-mark" aria-hidden="true" />
+            Hamza Lazaar
+          </a>
+          <nav aria-label="Primary">
+            <ul className="nav-links">
+              {links.map(link => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="palette-trigger"
+              onClick={show}
+              aria-haspopup="dialog"
+              aria-label={t.openPalette}
+              aria-keyshortcuts={isApple ? "Meta+K" : "Control+K"}
+            >
+              <Search size={15} aria-hidden="true" className="palette-trigger-search" />
+              <span className="nav-menu-label">{t.menu}</span>
+              <span className="kbd-group" aria-hidden="true">
+                <span className="kbd">{isApple ? <Command size={11} /> : "Ctrl"}</span>
+                <span className="kbd">K</span>
+              </span>
+            </button>
+            <a
+              className="lang-link"
+              href={altHref}
+              hrefLang={other}
+              lang={other}
+              aria-label={t.switchLanguage}
+              onClick={() => rememberLanguage(other)}
+            >
+              {t.switchLanguageShort}
+            </a>
+            <a className="btn btn-primary btn-sm nav-cv" href={cvFiles.java} download>
+              <FileDown size={14} aria-hidden="true" />
+              CV
+            </a>
+          </div>
+        </header>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="palette-dialog"
+        aria-label={t.palette.title}
+        onClose={() => setOpen(false)}
+        onClick={event => {
+          if (event.target === event.currentTarget) close();
+        }}
+      >
+        {open && (
+          <CommandPalette
+            key={session}
+            lang={lang}
+            anchorBase={anchorBase}
+            altHref={altHref}
+            variant="dialog"
+            onDone={close}
+            autoFocus
+          />
+        )}
+      </dialog>
+    </>
+  );
+}
