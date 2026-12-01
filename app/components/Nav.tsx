@@ -119,11 +119,11 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
               className="palette-trigger"
               onClick={show}
               aria-haspopup="dialog"
-              aria-label={t.openPalette}
               aria-keyshortcuts={isApple ? "Meta+K" : "Control+K"}
             >
               <Search size={15} aria-hidden="true" className="palette-trigger-search" />
               <span className="nav-menu-label">{t.menu}</span>
+              <span className="sr-only">{t.openPalette}</span>
               <span className="kbd-group" aria-hidden="true">
                 <span className="kbd">{isApple ? <Command size={11} /> : "Ctrl"}</span>
                 <span className="kbd">K</span>
@@ -134,10 +134,10 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
               href={altHref}
               hrefLang={other}
               lang={other}
-              aria-label={t.switchLanguage}
               onClick={() => rememberLanguage(other)}
             >
               {t.switchLanguageShort}
+              <span className="sr-only"> – {t.switchLanguage}</span>
             </a>
             <a className="btn btn-primary btn-sm nav-cv" href={cvFiles.java} download>
               <FileDown size={14} aria-hidden="true" />

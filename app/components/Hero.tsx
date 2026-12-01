@@ -14,7 +14,7 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
       <HeroArt />
       <div className="shell hero-inner">
         <p className="eyebrow enter">{t.heroEyebrow}</p>
-        <h1 id="hero-title" className="enter" style={{ "--d": 1 } as React.CSSProperties}>
+        <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
           {statement.action} {statement.object}
           <span className="hero-title">{content.hero.title}</span>
         </h1>

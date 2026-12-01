@@ -28,6 +28,37 @@ export function Reveal() {
     );
     targets.forEach(el => !el.classList.contains("is-visible") && observer.observe(el));
 
+    // Count-up: numeric stats roll up from zero the first time they scroll into view.
+    // The server-rendered text is the final value, so without JS (or with reduced motion) nothing changes.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const counters = reduce ? [] : Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
+    const countUp = (el: HTMLElement) => {
+      const match = (el.textContent ?? "").trim().match(/^(\D*)(\d+)(.*)$/);
+      if (!match) return;
+      const [, prefix, digits, suffix] = match;
+      const target = Number(digits);
+      const start = performance.now();
+      const duration = 1100;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 4);
+        el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const countObserver = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          countObserver.unobserve(entry.target);
+          countUp(entry.target as HTMLElement);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    counters.forEach(el => countObserver.observe(el));
+
     // Cursor spotlight: cards read the pointer position from --mx / --my.
     const onPointer = (event: PointerEvent) => {
       const card = (event.target as Element | null)?.closest<HTMLElement>(".card");
@@ -43,6 +74,7 @@ export function Reveal() {
     window.addEventListener("hashchange", onHash);
     return () => {
       observer.disconnect();
+      countObserver.disconnect();
       document.removeEventListener("pointermove", onPointer);
       window.removeEventListener("hashchange", onHash);
     };

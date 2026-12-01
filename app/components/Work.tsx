@@ -12,7 +12,9 @@ export function Facts({ facts, className = "" }: { facts: { value: string; label
       {facts.map(fact => (
         <div key={fact.label}>
           <dt>{fact.label}</dt>
-          <dd className={fact.metric ? "is-metric" : undefined}>{fact.value}</dd>
+          <dd className={fact.metric ? "is-metric" : undefined} data-count={fact.metric && /\d/.test(fact.value) ? "" : undefined}>
+            {fact.value}
+          </dd>
         </div>
       ))}
     </dl>

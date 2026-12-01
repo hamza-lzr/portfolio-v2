@@ -23,7 +23,7 @@ export function LinkedinIcon({ size = 16, className }: IconProps) {
 export function LogoTile({ company, logo }: { company: string; logo?: CompanyLogo }) {
   return (
     <span className="logo-tile" data-company={logo} aria-hidden="true">
-      {logo ? <img src={companyLogos[logo]} alt="" width={280} height={79} /> : <span>{company}</span>}
+      {logo ? <img src={companyLogos[logo]} alt="" width={208} height={59} /> : <span>{company}</span>}
     </span>
   );
 }
