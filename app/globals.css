@@ -3212,3 +3212,180 @@ details.role[open] .role-chevron {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Hero: two columns on wide screens so the work starts high on the page
+   ========================================================================== */
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 1200px) {
+  .hero {
+    padding-top: 152px;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 64px;
+    text-align: left;
+  }
+  /* Positioned above the palette's horizon, which would otherwise paint over the copy. */
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    align-items: flex-start;
+  }
+  .hero h1 {
+    font-size: clamp(50px, 3.9vw, 60px);
+  }
+  .hero-summary {
+    max-width: 500px;
+  }
+  .hero-actions {
+    justify-content: flex-start;
+  }
+  .hero-palette {
+    max-width: none;
+    margin-top: 0;
+  }
+  .hero-palette-hint {
+    justify-content: flex-start;
+  }
+  .hero-palette .palette-list {
+    height: 320px;
+  }
+  .hero {
+    padding-bottom: 56px;
+  }
+  .hero-palette .horizon {
+    display: none;
+  }
+  .hero-floor {
+    display: block;
+  }
+  .marquee {
+    margin-top: 24px;
+  }
+  #projects.section {
+    padding-top: 96px;
+  }
+}
+
+/* "+N more" tag: quieter than the technology tags it summarizes. */
+.badge--more {
+  background: transparent;
+  color: var(--color-muted);
+  box-shadow: inset 0 0 0 1px var(--color-slate);
+  cursor: help;
+}
+
+.cv-tag {
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.btn-ghost .cv-tag {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .hero-copy {
+    align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+.lost {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: 168px 0 96px;
+  overflow: clip;
+}
+
+.lost-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lost-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.lost h1 {
+  margin-top: 20px;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.004em;
+}
+
+.lost-text {
+  max-width: 460px;
+  margin-top: 16px;
+  font-size: 17px;
+  color: var(--color-ash);
+}
+
+.lost-text + .lost-text {
+  margin-top: 4px;
+  color: var(--color-muted);
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.lost .hero-palette {
+  margin-top: 64px;
+  max-width: 640px;
+}
+
+@media (max-width: 640px) {
+  .lost {
+    padding-top: 128px;
+  }
+  .lost .hero-palette {
+    display: block;
+  }
+  .lost-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}
+
+/* The hero's floor: above the art, below the content, with its crest just under both columns. */
+.hero-floor {
+  display: none;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0;
+  z-index: 0;
+}
+
+.hero-floor .horizon {
+  top: -36px;
+  width: max(3200px, 220vw);
+}

@@ -23,7 +23,7 @@ export function Facts({ facts, className = "" }: { facts: { value: string; label
 }
 
 export function Work({ lang, content }: { lang: Language; content: PortfolioContent["projects"] }) {
-  const t = ui[lang].work;
+  const t = { ...ui[lang].work, moreTech: ui[lang].moreTech };
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
       <div className="shell">
@@ -45,9 +45,14 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                 <h3 id={`project-${project.slug}-title`}>{project.name}</h3>
                 <p className="project-desc">{project.description}</p>
                 <ul className="badge-list" aria-label="Technologies">
-                  {project.technologies.slice(0, project.featured ? 6 : 5).map(tech => (
+                  {project.technologies.slice(0, 3).map(tech => (
                     <li key={tech} className="badge">{tech}</li>
                   ))}
+                  {project.technologies.length > 3 && (
+                    <li className="badge badge--more" title={project.technologies.slice(3).join(", ")}>
+                      {t.moreTech(project.technologies.length - 3)}
+                    </li>
+                  )}
                 </ul>
               </div>
             );

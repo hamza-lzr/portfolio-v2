@@ -9,6 +9,10 @@ import { Horizon } from "./Horizon";
 import { PaletteLauncher } from "./PaletteLauncher";
 import { ShortcutHint } from "./ShortcutHint";
 
+/**
+ * Wide screens: copy on the left, the live palette on the right, so the work starts high on the page.
+ * Tablets: one centered column. Phones: left-aligned, with a search field instead of the inline palette.
+ */
 export function Hero({ lang, content, altHref }: { lang: Language; content: PortfolioContent; altHref: string }) {
   const t = ui[lang];
   const [statement] = content.hero.statements;
@@ -17,36 +21,37 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
       <HeroArt />
       <HeroParallax />
       <div className="shell hero-inner">
-        <p className="eyebrow enter">{t.heroEyebrow}</p>
-        <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
-          {statement.action} {statement.object}
-          <span className="hero-title">{content.hero.title}</span>
-        </h1>
-        <p className="hero-summary enter" style={{ "--d": 2 } as React.CSSProperties}>{content.hero.summary}</p>
-        <div className="hero-actions enter" style={{ "--d": 3 } as React.CSSProperties}>
-          <a className="btn btn-primary" href="#projects">
-            {content.hero.viewProjects}
-            <ArrowDown size={15} aria-hidden="true" />
-          </a>
-          <a className="btn btn-ghost" href="#contact">
-            <Mail size={15} aria-hidden="true" />
-            {content.hero.getInTouch}
-          </a>
+        <div className="hero-copy">
+          <p className="eyebrow enter">{t.heroEyebrow}</p>
+          <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
+            {statement.action} {statement.object}
+            <span className="hero-title">{content.hero.title}</span>
+          </h1>
+          <p className="hero-summary enter" style={{ "--d": 2 } as React.CSSProperties}>{content.hero.summary}</p>
+          <div className="hero-actions enter" style={{ "--d": 3 } as React.CSSProperties}>
+            <a className="btn btn-primary" href="#projects">
+              {content.hero.viewProjects}
+              <ArrowDown size={15} aria-hidden="true" />
+            </a>
+            <a className="btn btn-ghost" href="#contact">
+              <Mail size={15} aria-hidden="true" />
+              {content.hero.getInTouch}
+            </a>
+          </div>
+          <div className="hero-launcher enter" style={{ "--d": 4 } as React.CSSProperties}>
+            <Horizon />
+            <PaletteLauncher label={t.palette.placeholder} />
+          </div>
         </div>
-        <p className="meta-strip enter" style={{ "--d": 4 } as React.CSSProperties}>
-          {t.heroMeta.map(item => (
-            <span key={item}>{item}</span>
-          ))}
-        </p>
-        <div className="hero-launcher enter" style={{ "--d": 4 } as React.CSSProperties}>
-          <Horizon />
-          <PaletteLauncher label={t.palette.placeholder} />
-        </div>
-        <div className="hero-palette enter" style={{ "--d": 5 } as React.CSSProperties}>
+        <div className="hero-palette enter" style={{ "--d": 4 } as React.CSSProperties}>
           <Horizon />
           <ShortcutHint lang={lang} />
           <CommandPalette lang={lang} anchorBase="" altHref={altHref} variant="inline" demo />
         </div>
+      </div>
+      {/* Wide screens: one horizon under both columns instead of one behind the palette. */}
+      <div className="hero-floor">
+        <Horizon />
       </div>
     </section>
   );

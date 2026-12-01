@@ -95,7 +95,8 @@ export function CommandPalette({
         observer.disconnect();
         demoRunning.current = true;
         const at = (delay: number, fn: () => void) => demoTimers.current.push(window.setTimeout(fn, delay));
-        let time = 700;
+        // Start once the page has settled, so the filtering is not mistaken for a load-time layout shift.
+        let time = 2400;
         for (let i = 1; i <= word.length; i++) {
           at((time += 110), () => setQuery(word.slice(0, i)));
         }

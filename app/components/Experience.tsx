@@ -63,9 +63,14 @@ export function Experience({ lang, content, nowLabel }: { lang: Language; conten
                         </ul>
                       </div>
                       <ul className="badge-list" aria-label="Technologies" style={{ alignContent: "flex-start" }}>
-                        {item.technologies.map(tech => (
+                        {item.technologies.slice(0, 3).map(tech => (
                           <li key={tech} className="badge">{tech}</li>
                         ))}
+                        {item.technologies.length > 3 && (
+                          <li className="badge badge--more" title={item.technologies.slice(3).join(", ")}>
+                            {ui[lang].moreTech(item.technologies.length - 3)}
+                          </li>
+                        )}
                       </ul>
                     </div>
                   </details>
