@@ -10,7 +10,10 @@ export function Contact({ lang, content, className = "" }: { lang: Language; con
   return (
     <section className={`contact ${className}`} id="contact" aria-labelledby="contact-title">
       <div className="shell" data-reveal>
-        <p className="eyebrow">{t.eyebrow}</p>
+        <p className="eyebrow">
+          <span className="eyebrow-index">05</span>
+          {t.eyebrow}
+        </p>
         <h2 id="contact-title">{contact.title}</h2>
         <p className="lead">{contact.description}</p>
         <div className="email-field">

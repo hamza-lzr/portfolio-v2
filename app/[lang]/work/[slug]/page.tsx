@@ -10,6 +10,7 @@ import { ui } from "../../../ui";
 import { Contact } from "../../../components/Contact";
 import { Footer } from "../../../components/Footer";
 import { HeroArt } from "../../../components/HeroArt";
+import { HeroParallax } from "../../../components/HeroParallax";
 import { Nav } from "../../../components/Nav";
 import { ProjectDiagram } from "../../../components/ProjectDiagram";
 import { Reveal } from "../../../components/Reveal";
@@ -73,6 +74,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
         <article>
           <header className="study-hero">
             <HeroArt compact />
+            <HeroParallax />
             <div className="shell">
               <a className="study-back" href={`${home}#project-${slug}`}>
                 <ArrowLeft size={15} aria-hidden="true" />

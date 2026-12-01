@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Language } from "../content";
 import { publication, writingContent } from "../writing-content";
 import { ui } from "../ui";
+import { SectionHead } from "./SectionHead";
 
 export function Writing({ lang }: { lang: Language }) {
   const content = writingContent[lang];
@@ -9,13 +10,9 @@ export function Writing({ lang }: { lang: Language }) {
   return (
     <section className="section" id="writing" aria-labelledby="writing-title">
       <div className="shell">
-        <div className="section-head" data-reveal>
-          <div>
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h2 id="writing-title" className="section-title">{content.sectionTitle}</h2>
-          </div>
-        </div>
+        <SectionHead index={3} eyebrow={t.eyebrow} title={content.sectionTitle} id="writing-title" />
         <article className="card card--lg writing-card" aria-labelledby="publication-title" data-reveal>
+          <span className="beam beam--coral" aria-hidden="true" />
           <div>
             <p className="eyebrow" style={{ color: "#c29a9a" }}>
               <span className="badge badge-coral">{t.badge}</span>

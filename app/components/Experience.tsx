@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import type { ExperienceItem, Language, PortfolioContent } from "../content";
 import { ui } from "../ui";
 import { LogoTile, type CompanyLogo } from "./icons";
+import { SectionHead } from "./SectionHead";
 
 const logoFor: Record<string, CompanyLogo | undefined> = {
   "VOID Agency": "void",
@@ -39,12 +40,7 @@ export function Experience({ lang, content, nowLabel }: { lang: Language; conten
   return (
     <section className="section" id="experience" aria-labelledby="experience-title">
       <div className="shell">
-        <div className="section-head" data-reveal>
-          <div>
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h2 id="experience-title" className="section-title">{content.sectionTitle}</h2>
-          </div>
-        </div>
+        <SectionHead index={2} eyebrow={t.eyebrow} title={content.sectionTitle} id="experience-title" />
         <ol className="card card--lg timeline" data-reveal>
           {content.items.map((item, index) => {
             const expandable = item.achievements.length > 0;

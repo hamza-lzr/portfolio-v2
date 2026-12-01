@@ -5,6 +5,7 @@ import { ui } from "../ui";
 import { workPresentation } from "../work-presentation";
 import { LogoTile } from "./icons";
 import { ProjectDiagram } from "./ProjectDiagram";
+import { SectionHead } from "./SectionHead";
 
 export function Facts({ facts, className = "" }: { facts: { value: string; label: string; metric?: boolean }[]; className?: string }) {
   return (
@@ -26,12 +27,7 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
       <div className="shell">
-        <div className="section-head" data-reveal>
-          <div>
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h2 id="projects-title" className="section-title">{content.sectionTitle}</h2>
-          </div>
-        </div>
+        <SectionHead index={1} eyebrow={t.eyebrow} title={content.sectionTitle} id="projects-title" />
         <div className="work-grid">
           {content.items.map((project, index) => {
             const facts = <Facts facts={workPresentation[lang][project.slug].facts} />;
@@ -85,6 +81,7 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                 data-reveal
                 style={{ "--i": project.featured ? 0 : index - 1 } as React.CSSProperties}
               >
+                {project.featured && <span className="beam" aria-hidden="true" />}
                 {project.featured && <span className="badge project-flag">{content.featuredBadge}</span>}
                 {/* Same order everywhere (copy, visual, stats, links); the featured card arranges it in two columns on wide screens. */}
                 {copy}

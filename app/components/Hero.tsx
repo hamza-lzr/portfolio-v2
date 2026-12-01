@@ -4,6 +4,8 @@ import type { Language, PortfolioContent } from "../content";
 import { ui } from "../ui";
 import { CommandPalette } from "./CommandPalette";
 import { HeroArt } from "./HeroArt";
+import { HeroParallax } from "./HeroParallax";
+import { Horizon } from "./Horizon";
 import { PaletteLauncher } from "./PaletteLauncher";
 import { ShortcutHint } from "./ShortcutHint";
 
@@ -13,6 +15,7 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
   return (
     <section className="hero" aria-labelledby="hero-title">
       <HeroArt />
+      <HeroParallax />
       <div className="shell hero-inner">
         <p className="eyebrow enter">{t.heroEyebrow}</p>
         <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
@@ -36,9 +39,11 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
           ))}
         </p>
         <div className="hero-launcher enter" style={{ "--d": 4 } as React.CSSProperties}>
+          <Horizon />
           <PaletteLauncher label={t.palette.placeholder} />
         </div>
         <div className="hero-palette enter" style={{ "--d": 5 } as React.CSSProperties}>
+          <Horizon />
           <ShortcutHint lang={lang} />
           <CommandPalette lang={lang} anchorBase="" altHref={altHref} variant="inline" demo />
         </div>

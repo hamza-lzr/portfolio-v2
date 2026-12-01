@@ -14,3 +14,10 @@ The full style reference used for this design: tokens, components and do's/don't
 - Radii: 8px buttons/inputs, 6px badges, 16–20px cards, full circles for icon containers.
 - 8px spacing grid; 80–120px between sections; 1200px max width.
 - The hero is the one place the system breaks its own restraint: a blue radial wash crossed by blurred coral light bars.
+
+## Cinematic layer (added on top of the base system)
+
+- **Horizon:** the rim of a vast dark planet, in the hero (the palette rises over it) and in the footer (the wordmark rises behind it). The planet is a solid canvas-colored disk; only the rim light fades at the sides.
+- **Depth:** hero light layers drift with the pointer and scroll at different speeds; faint film grain; one light sweep across the headline's second line.
+- **Light, not color:** a white beam orbits the featured project card; the coral beam is reserved for the coral-tinted writing card.
+- **Motion budget:** every effect is CSS or a single rAF-throttled listener, and all of it stops under `prefers-reduced-motion`. Scroll-driven effects animate transform only, never opacity, so text keeps full contrast.
