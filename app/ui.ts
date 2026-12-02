@@ -37,7 +37,6 @@ export const ui = {
     contact: { eyebrow: "Contact", copy: "Copy", copied: "Copied", resumesFormat: "PDF · French", cv: "CV (FR)" },
     navCv: "CV (FR)",
     navCvLabel: "Download my CV (PDF, in French)",
-    moreTech: (n: number) => `+${n} more`,
     footer: { built: "Built with Next.js", backToTop: "Back to top" },
     study: {
       back: "All projects",
@@ -83,7 +82,6 @@ export const ui = {
     contact: { eyebrow: "Contact", copy: "Copier", copied: "Copié", resumesFormat: "PDF · Français", cv: "CV" },
     navCv: "CV",
     navCvLabel: "Télécharger mon CV (PDF)",
-    moreTech: (n: number) => `+${n} autres`,
     footer: { built: "Réalisé avec Next.js", backToTop: "Haut de page" },
     study: {
       back: "Tous les projets",

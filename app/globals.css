@@ -832,16 +832,6 @@ svg.lucide {
   text-align: left;
 }
 
-.hero-palette-hint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  color: var(--color-muted);
-}
-
 /* Atmospheric artwork: blue radial wash + diagonal coral light bars. */
 .hero-art {
   position: absolute;
@@ -1725,9 +1715,6 @@ svg.lucide {
     flex: none;
     max-width: 55%;
   }
-  .hero-palette-hint {
-    display: none;
-  }
   .hero .meta-strip {
     gap: 4px 16px;
   }
@@ -1740,9 +1727,6 @@ svg.lucide {
 }
 
 @media (hover: none) {
-  .hero-palette-hint {
-    display: none;
-  }
 }
 
 /* ==========================================================================
@@ -2965,26 +2949,6 @@ details.role[open] .role-chevron {
   }
 }
 
-/* Footer: the planet sits in front, so the wordmark rises from behind its rim. */
-.horizon--footer {
-  top: 66%;
-  z-index: 1;
-}
-
-.horizon--footer .horizon-rim {
-  -webkit-mask: linear-gradient(90deg, transparent 18%, #000 40%, #000 60%, transparent 82%);
-  mask: linear-gradient(90deg, transparent 18%, #000 40%, #000 60%, transparent 82%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 -1px 0 rgba(200, 220, 255, 0.22),
-    0 -20px 50px rgba(99, 161, 255, 0.16),
-    0 -80px 160px rgba(20, 60, 163, 0.28);
-}
-
-.horizon--footer .horizon-flare {
-  background: radial-gradient(50% 50% at 50% 50%, rgba(160, 190, 255, 0.35), rgba(99, 161, 255, 0.1) 40%, transparent 70%);
-}
-
 /* The palette tilts up into place as it scrolls into view. */
 @supports (animation-timeline: view()) {
   .hero-palette {
@@ -3017,81 +2981,6 @@ details.role[open] .role-chevron {
 /* Section eyebrows: an index, the label, then a hairline to the edge. */
 .section-head-inner {
   flex: 1;
-}
-
-.eyebrow-index {
-  color: var(--color-ash);
-}
-
-.eyebrow-index::after {
-  content: "/";
-  margin-left: 8px;
-  color: var(--color-slate);
-}
-
-.eyebrow--rule {
-  display: flex;
-  width: 100%;
-}
-
-.eyebrow--rule::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  margin-left: 8px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), transparent);
-}
-
-/* Marquee */
-.marquee {
-  position: relative;
-  margin-top: 96px;
-  padding: 18px 0;
-  border-block: 1px solid rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 60s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-row {
-  display: flex;
-  flex: none;
-}
-
-.marquee-row li {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
-.marquee-row li::after {
-  content: "";
-  width: 4px;
-  height: 4px;
-  margin: 0 28px;
-  transform: rotate(45deg);
-  background: var(--color-slate);
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Light beams orbiting a card's edge. */
@@ -3158,40 +3047,6 @@ details.role[open] .role-chevron {
   }
 }
 
-/* Finale: a giant wordmark sitting on a second horizon. */
-.footer {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-.footer-finale {
-  position: relative;
-  isolation: isolate;
-  max-width: calc(var(--page-max) + var(--gutter) * 2);
-  margin: 48px auto 0;
-  padding: 0 var(--gutter);
-}
-
-.wordmark {
-  position: relative;
-  z-index: 0;
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: -2.2%;
-}
-
-.footer-finale {
-  padding-top: 40px;
-}
-
-.wordmark text {
-  font-family: var(--font-inter);
-  font-size: 220px;
-  font-weight: 600;
-}
-
 @media (max-width: 640px) {
   .horizon {
     width: 1400px;
@@ -3203,28 +3058,15 @@ details.role[open] .role-chevron {
     width: 360px;
     margin-left: -180px;
   }
-  .marquee {
-    margin-top: 72px;
-    padding: 14px 0;
-  }
-  .marquee-row li {
-    font-size: 12px;
-  }
   .hero-shaft {
     width: 600px;
     margin-left: -300px;
-  }
-  .footer-finale {
-    margin-top: 32px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-layer {
     transform: none !important;
-  }
-  .marquee-track {
-    animation: none;
   }
   .beam {
     display: none;
@@ -3270,9 +3112,6 @@ details.role[open] .role-chevron {
     max-width: none;
     margin-top: 0;
   }
-  .hero-palette-hint {
-    justify-content: flex-start;
-  }
   .hero-palette .palette-list {
     height: 320px;
   }
@@ -3284,9 +3123,6 @@ details.role[open] .role-chevron {
   }
   .hero-floor {
     display: block;
-  }
-  .marquee {
-    margin-top: 24px;
   }
   #projects.section {
     padding-top: 96px;
@@ -3666,5 +3502,73 @@ details.role[open] .role-chevron {
   }
   to {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Type scale from the design file
+   Hero: display 64px/600 name over a 56px/400 title. Sections: heading-lg 56px/400, plain white.
+   Eyebrows: 11px uppercase. Tracking stays slightly positive, never negative.
+   ========================================================================== */
+.hero h1 {
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.hero-name {
+  display: block;
+  font-weight: 600;
+}
+
+.hero-title {
+  margin-top: 4px;
+  font-size: 0.875em; /* 56px under a 64px name */
+  font-weight: 400;
+  letter-spacing: 0.004em;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.073em;
+}
+
+.section-title {
+  margin-top: 14px;
+  padding-bottom: 0;
+  font-size: clamp(36px, 4.6vw, 56px);
+  font-weight: 400;
+  line-height: 1.17;
+  letter-spacing: 0.004em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--color-pure-white);
+}
+
+.section-head {
+  margin-bottom: 56px;
+}
+
+.study-section h2 {
+  margin-top: 0;
+}
+
+/* The details panel holds one column now that the tech tags are gone. */
+.role-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: clamp(34px, 10.4vw, 44px);
+    line-height: 1.12;
+  }
+  .section-title {
+    font-size: 36px;
+  }
+  .section-head {
+    margin-bottom: 32px;
   }
 }

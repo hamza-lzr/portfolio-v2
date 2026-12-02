@@ -7,7 +7,6 @@ import { HeroArt } from "./HeroArt";
 import { HeroParallax } from "./HeroParallax";
 import { Horizon } from "./Horizon";
 import { PaletteLauncher } from "./PaletteLauncher";
-import { ShortcutHint } from "./ShortcutHint";
 
 /**
  * Wide screens: copy on the left, the live palette on the right, so the work starts high on the page.
@@ -28,7 +27,9 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
             <span className="status-text">{content.personalInfo.availability}</span>
           </p>
           <h1 id="hero-title" className="enter enter--solid" style={{ "--d": 1 } as React.CSSProperties}>
-            {statement.action} {statement.object}
+            <span className="hero-name">
+              {statement.action} {statement.object}
+            </span>
             <span className="hero-title">{content.hero.title}</span>
           </h1>
           <p className="hero-summary enter" style={{ "--d": 2 } as React.CSSProperties}>{content.hero.summary}</p>
@@ -49,7 +50,6 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
         </div>
         <div className="hero-palette enter" style={{ "--d": 4 } as React.CSSProperties}>
           <Horizon />
-          <ShortcutHint lang={lang} />
           <CommandPalette lang={lang} anchorBase="" altHref={altHref} variant="inline" demo />
         </div>
       </div>

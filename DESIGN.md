@@ -17,7 +17,14 @@ The full style reference used for this design: tokens, components and do's/don't
 
 ## Cinematic layer (added on top of the base system)
 
-- **Horizon:** the rim of a vast dark planet, in the hero (the palette rises over it) and in the footer (the wordmark rises behind it). The planet is a solid canvas-colored disk; only the rim light fades at the sides.
+- **Horizon:** the rim of a vast dark planet under the hero, which the palette rises over. It appears only in the hero, the one place the system breaks its own restraint. The planet is a solid canvas-colored disk; only the rim light fades at the sides.
 - **Depth:** hero light layers drift with the pointer and scroll at different speeds; faint film grain; one light sweep across the headline's second line.
 - **Light, not color:** a white beam orbits the featured project card; the coral beam is reserved for the coral-tinted writing card.
 - **Motion budget:** every effect is CSS or a single rAF-throttled listener, and all of it stops under `prefers-reduced-motion`. Scroll-driven effects animate transform only, never opacity, so text keeps full contrast.
+
+## Restraint (keep it this way)
+
+- One typographic statement per section: an 11px uppercase eyebrow, then a 56px/400 white heading. No numbering, rules or gradient text.
+- The hero name is the only 600 weight at display size (64px); the title line below it is 56px/400.
+- Technology tags live in "Tools I use" and on case-study pages, not on cards or experience rows.
+- No decorative strips (scrolling ribbons, metadata lines) outside the footer's version line.

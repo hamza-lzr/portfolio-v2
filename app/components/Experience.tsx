@@ -42,7 +42,7 @@ export function Experience({ lang, content, nowLabel }: { lang: Language; conten
   return (
     <section className="section" id="experience" aria-labelledby="experience-title">
       <div className="shell">
-        <SectionHead index={2} eyebrow={t.eyebrow} title={content.sectionTitle} id="experience-title" />
+        <SectionHead eyebrow={t.eyebrow} title={content.sectionTitle} id="experience-title" />
         <ol className="card card--lg timeline" data-reveal>
           {content.items.map((item, index) => {
             const expandable = item.achievements.length > 0;
@@ -64,16 +64,6 @@ export function Experience({ lang, content, nowLabel }: { lang: Language; conten
                           ))}
                         </ul>
                       </div>
-                      <ul className="badge-list" aria-label="Technologies" style={{ alignContent: "flex-start" }}>
-                        {item.technologies.slice(0, 3).map(tech => (
-                          <li key={tech} className="badge">{tech}</li>
-                        ))}
-                        {item.technologies.length > 3 && (
-                          <li className="badge badge--more" title={item.technologies.slice(3).join(", ")}>
-                            {ui[lang].moreTech(item.technologies.length - 3)}
-                          </li>
-                        )}
-                      </ul>
                     </div>
                   </details>
                 ) : (

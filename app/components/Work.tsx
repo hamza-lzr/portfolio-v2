@@ -23,11 +23,11 @@ export function Facts({ facts, className = "" }: { facts: { value: string; label
 }
 
 export function Work({ lang, content }: { lang: Language; content: PortfolioContent["projects"] }) {
-  const t = { ...ui[lang].work, moreTech: ui[lang].moreTech };
+  const t = ui[lang].work;
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
       <div className="shell">
-        <SectionHead index={1} eyebrow={t.eyebrow} title={content.sectionTitle} id="projects-title" />
+        <SectionHead eyebrow={t.eyebrow} title={content.sectionTitle} id="projects-title" />
         <div className="work-grid">
           {content.items.map((project, index) => {
             const facts = <Facts facts={workPresentation[lang][project.slug].facts} />;
@@ -45,16 +45,6 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                 </div>
                 <h3 id={`project-${project.slug}-title`}>{project.name}</h3>
                 <p className="project-desc">{project.description}</p>
-                <ul className="badge-list" aria-label="Technologies">
-                  {project.technologies.slice(0, 3).map(tech => (
-                    <li key={tech} className="badge">{tech}</li>
-                  ))}
-                  {project.technologies.length > 3 && (
-                    <li className="badge badge--more" title={project.technologies.slice(3).join(", ")}>
-                      {t.moreTech(project.technologies.length - 3)}
-                    </li>
-                  )}
-                </ul>
               </div>
             );
             const links = (

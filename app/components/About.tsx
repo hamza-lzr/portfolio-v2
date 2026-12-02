@@ -13,17 +13,9 @@ export function About({ lang, content }: { lang: Language; content: PortfolioCon
       <div className="shell">
         <div className="about-grid">
           <div data-reveal>
-            <p className="eyebrow eyebrow--rule">
-              <span className="eyebrow-index">04</span>
-              {t.eyebrow}
-            </p>
+            <p className="eyebrow">{t.eyebrow}</p>
             <h2 id="about-title" className="section-title">{about.sectionTitle}</h2>
             <p className="about-bio">{about.leadBio}</p>
-            <ul className="badge-list" style={{ marginTop: 24 }} aria-label={about.eyebrow}>
-              {about.focusTags.map(tag => (
-                <li key={tag} className="badge">{tag}</li>
-              ))}
-            </ul>
           </div>
           <div className="about-facts" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
             <div className="card about-fact">

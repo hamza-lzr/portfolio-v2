@@ -12,7 +12,7 @@ export function Writing({ lang }: { lang: Language }) {
   return (
     <section className="section" id="writing" aria-labelledby="writing-title">
       <div className="shell">
-        <SectionHead index={3} eyebrow={t.eyebrow} title={content.sectionTitle} id="writing-title" />
+        <SectionHead eyebrow={t.eyebrow} title={content.sectionTitle} id="writing-title" />
         <article className="card card--lg writing-card" aria-labelledby="publication-title" data-reveal>
           <span className="beam beam--coral" aria-hidden="true" />
           <div>

@@ -118,7 +118,6 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
               </div>
 
               <section className="card card--lg study-section" aria-labelledby="flow-title" data-reveal>
-                <p className="eyebrow">01</p>
                 <h2 id="flow-title">{study.workflow.title}</h2>
                 <ol className="flow">
                   {study.workflow.steps.map((step, index) => (
@@ -139,7 +138,6 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
               </section>
 
               <section className="card card--lg study-section" aria-labelledby="contribution-title" data-reveal>
-                <p className="eyebrow">02</p>
                 <h2 id="contribution-title">{study.work.title}</h2>
                 <ul className="checklist">
                   {study.work.points.map(point => (
@@ -153,7 +151,6 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
 
               <div className="study-split">
                 <section className="card card--lg study-section" aria-labelledby="architecture-title" data-reveal>
-                  <p className="eyebrow">03</p>
                   <h2 id="architecture-title">{study.architecture.title}</h2>
                   <div className="layers">
                     {study.architecture.nodes.map((node, index) => {
@@ -175,7 +172,6 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                   <p>{study.architecture.note}</p>
                 </section>
                 <section className="card card--lg study-section" aria-labelledby="verification-title" data-reveal>
-                  <p className="eyebrow">04</p>
                   <h2 id="verification-title">{study.verification.title}</h2>
                   <p>{study.verification.text}</p>
                   <ul className="proof-list">

@@ -11,7 +11,6 @@ export function Contact({ lang, content, className = "" }: { lang: Language; con
     <section className={`contact ${className}`} id="contact" aria-labelledby="contact-title">
       <div className="shell" data-reveal>
         <p className="eyebrow">
-          <span className="eyebrow-index">05</span>
           {t.eyebrow}
         </p>
         <h2 id="contact-title">{contact.title}</h2>
@@ -42,10 +41,6 @@ export function Contact({ lang, content, className = "" }: { lang: Language; con
             {contact.linkedinLabel}
           </a>
         </div>
-        <p className="meta-strip">
-          <span>{t.resumesFormat}</span>
-          <span>{personalInfo.location}</span>
-        </p>
       </div>
     </section>
   );
