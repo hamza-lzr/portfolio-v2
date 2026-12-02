@@ -9,7 +9,7 @@ import { Horizon } from "./Horizon";
 import { PaletteLauncher } from "./PaletteLauncher";
 
 /**
- * Design file hero: a full-screen, centered headline with two neutral buttons and a mono meta line,
+ * Design file hero: a full-screen, centered headline with two neutral buttons,
  * then the live command palette rising over the horizon at the fold (the App Window Mockup).
  * Phones: left-aligned, with a search field instead of the inline palette.
  */
@@ -44,18 +44,12 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
               {content.hero.getInTouch}
             </a>
           </div>
-          <p className="meta-strip hero-meta enter" style={{ "--d": 4 } as React.CSSProperties}>
-            <span>{content.personalInfo.location}</span>
-            {t.heroMeta.map(item => (
-              <span key={item}>{item}</span>
-            ))}
-          </p>
-          <div className="hero-launcher enter" style={{ "--d": 5 } as React.CSSProperties}>
+          <div className="hero-launcher enter" style={{ "--d": 4 } as React.CSSProperties}>
             <Horizon />
             <PaletteLauncher label={t.palette.placeholder} />
           </div>
         </div>
-        <div className="hero-palette enter" style={{ "--d": 5 } as React.CSSProperties}>
+        <div className="hero-palette enter" style={{ "--d": 4 } as React.CSSProperties}>
           <Horizon />
           <CommandPalette lang={lang} anchorBase="" altHref={altHref} variant="inline" demo />
         </div>

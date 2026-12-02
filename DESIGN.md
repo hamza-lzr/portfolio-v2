@@ -27,11 +27,11 @@ The full style reference used for this design: tokens, components and do's/don't
 - One typographic statement per section: an 11px uppercase eyebrow, then a 56px/400 white heading. No numbering, rules or gradient text.
 - The hero name is the only 600 weight at display size (64px); the title line below it is 56px/400.
 - Technology tags live in "Tools I use" and on case-study pages, not on cards or experience rows.
-- Two mono meta lines only: under the hero buttons (location | stack | languages) and the footer's version line. No other decorative strips.
+- One mono meta line only: the footer's version line. No other decorative strips (the hero has no meta line under its buttons).
 
 ## Hero
 
-- Full-screen and centered, as in the design file: status pill, 64px name over a 56px title, summary, two Mist buttons side by side, then the Geist Mono meta line.
+- Full-screen and centered, as in the design file: status pill, 64px name over a 56px title, summary, then two Mist buttons side by side.
 - The live command palette sits below the copy and crests the fold over the horizon, then tilts up as it scrolls in. Phones keep a left-aligned hero with a search field instead.
 
 ## Color identity (one accent per project)
