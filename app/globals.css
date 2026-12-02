@@ -1066,16 +1066,11 @@ svg.lucide {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-.palette-item[aria-selected="true"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--color-coral-pulse);
-  box-shadow: 0 0 10px rgba(255, 99, 99, 0.7);
+/* The design file's coral highlight on the active row: the row's icon well, not a side bar. */
+.palette-item[aria-selected="true"] .palette-item-icon {
+  background: rgba(255, 99, 99, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 99, 99, 0.3);
+  color: var(--color-coral-pulse);
 }
 
 .palette-item-icon {
@@ -3820,11 +3815,6 @@ details.role[open] .role-chevron {
   background: rgb(var(--accent) / 0.14);
   box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.22);
   color: rgb(var(--accent));
-}
-
-/* The key node: a 2px bar in the accent, like the palette's selected row. */
-[data-accent] .node--key {
-  box-shadow: var(--shadow-key), inset 2px 0 0 rgb(var(--accent));
 }
 
 [data-accent] .signal::after {
