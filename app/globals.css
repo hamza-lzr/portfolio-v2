@@ -1995,42 +1995,128 @@ details.role[open] .role-chevron {
   font-weight: 500;
 }
 
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.stack-card {
+/* Extension tiles (design file): 8px radius, 8px padding, hairline border, a circular icon,
+   the name at 14px/500 and its role at 12px, in a tight 8px grid. One group per category. */
+.stack-groups {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 40px;
 }
 
-.stack-card h4 {
+.stack-group {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 16px 48px;
+  align-items: start;
+}
+
+.stack-group-head h4 {
   font-size: 20px;
   font-weight: 500;
   letter-spacing: 0.01em;
+  color: var(--color-pure-white);
 }
 
-.stack-card p {
+.stack-group-head p {
+  margin-top: 8px;
   font-size: 14px;
   line-height: 1.55;
   color: var(--color-ash);
 }
 
-.stack-card .badge-list {
-  margin-top: auto;
-  padding-top: 8px;
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tool-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.tool-tile:hover {
+  border-color: #4a4b4d;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tool-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 99999px;
+  background: var(--color-obsidian);
+  color: var(--color-mist);
+  box-shadow: var(--shadow-key-soft);
+}
+
+.tool-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tool-icon svg.lucide {
+  stroke-width: 1.75;
+}
+
+.tool-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tool-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-pure-white);
+}
+
+.tool-role {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+@media (max-width: 1100px) {
+  .stack-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tool-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stack-groups {
+    gap: 32px;
+  }
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 900px) {
   .about-grid {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
-  .stack-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -2702,29 +2788,6 @@ details.role[open] .role-chevron {
     margin-top: 64px;
     margin-bottom: 20px;
   }
-  .stack-card {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 14px;
-    row-gap: 12px;
-  }
-  .stack-card .icon-circle--lg {
-    width: 48px;
-    height: 48px;
-  }
-  .stack-card .icon-circle svg.lucide {
-    width: 20px;
-    height: 20px;
-  }
-  .stack-card > p,
-  .stack-card > .badge-list {
-    grid-column: 1 / -1;
-  }
-  .stack-card .badge-list {
-    padding-top: 0;
-  }
-
   /* Contact: full-width actions, no ragged centered buttons. */
   .contact h2 {
     font-size: 44px;

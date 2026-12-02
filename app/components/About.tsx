@@ -1,9 +1,21 @@
 import type React from "react";
-import { Database, GraduationCap, Languages, LayoutPanelLeft, Server } from "lucide-react";
+import { Boxes, GraduationCap, Languages } from "lucide-react";
 import type { Language, PortfolioContent } from "../content";
 import { ui } from "../ui";
+import { isSimpleIcon, toolMeta } from "../stack-meta";
 
-const stackIcons = [Server, LayoutPanelLeft, Database];
+function ToolIcon({ name }: { name: string }) {
+  const icon = toolMeta[name]?.icon ?? Boxes;
+  if (isSimpleIcon(icon)) {
+    return (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d={icon.path} />
+      </svg>
+    );
+  }
+  const Icon = icon;
+  return <Icon size={20} aria-hidden="true" />;
+}
 
 export function About({ lang, content }: { lang: Language; content: PortfolioContent }) {
   const t = ui[lang].about;
@@ -38,22 +50,35 @@ export function About({ lang, content }: { lang: Language; content: PortfolioCon
         </div>
 
         <h3 id="stack" className="stack-title" data-reveal>{skills.sectionTitle}</h3>
-        <div className="stack-grid">
-          {skills.categories.map((category, index) => {
-            const Icon = stackIcons[index] ?? Server;
-            return (
-              <article key={category.category} className="card stack-card" data-reveal style={{ "--i": index } as React.CSSProperties}>
-                <span className="icon-circle icon-circle--lg" aria-hidden="true"><Icon size={22} /></span>
-                <h4>{category.category}</h4>
+        <div className="stack-groups">
+          {skills.categories.map((category, index) => (
+            <div
+              key={category.category}
+              className="stack-group"
+              role="group"
+              aria-labelledby={`stack-${index}`}
+              data-reveal
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              <div className="stack-group-head">
+                <h4 id={`stack-${index}`}>{category.category}</h4>
                 {category.description && <p>{category.description}</p>}
-                <ul className="badge-list">
-                  {category.skills.map(skill => (
-                    <li key={skill} className="badge">{skill}</li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+              </div>
+              <ul className="tool-grid">
+                {category.skills.map(skill => (
+                  <li key={skill} className="tool-tile">
+                    <span className="tool-icon" aria-hidden="true">
+                      <ToolIcon name={skill} />
+                    </span>
+                    <span className="tool-text">
+                      <span className="tool-name">{skill}</span>
+                      {toolMeta[skill] && <span className="tool-role">{toolMeta[skill].role[lang]}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
