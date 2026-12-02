@@ -10,7 +10,7 @@ The full style reference used for this design: tokens, components and do's/don't
 - Primary actions are Mist `#e6e6e6` fills with Iron `#454647` text. No chromatic buttons.
 - Elevation comes from the "keyboard key" inset stack, not drop shadows:
   `rgba(255,255,255,0.05) 0 1px 0 0 inset, rgba(255,255,255,0.25) 0 0 0 1px, rgba(0,0,0,0.2) 0 -1px 0 0 inset`
-- Inter for everything readable; large headlines at weight 400 with slightly positive tracking. Geist Mono for eyebrows and metadata strips separated by pipes.
+- Inter for everything readable, with optical sizing on: from 32px up it renders as Inter Display (tighter, sharper headings); large headlines at weight 400 with slightly positive tracking. Geist Mono for eyebrows and metadata strips separated by pipes.
 - Radii: 8px buttons/inputs, 6px badges, 16–20px cards, full circles for icon containers.
 - 8px spacing grid; 80–120px between sections; 1200px max width.
 - The hero is the one place the system breaks its own restraint: a blue radial wash crossed by blurred coral light bars.

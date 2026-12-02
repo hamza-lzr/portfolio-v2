@@ -24,7 +24,7 @@ Labels that only exist in this design (command menu, eyebrows…) live in `app/u
 
 Next.js (App Router) · React · TypeScript · plain CSS with design tokens (`app/globals.css`) · lucide-react · deployed on Vercel
 
-Fonts are self-hosted through `next/font`: Inter (variable, Latin subset, in `app/fonts/` with its OFL license) and Geist Mono (from the `geist` package).
+Fonts are self-hosted through `next/font`: Inter (variable with the optical-size axis, so headings use Inter Display; Latin subset, in `app/fonts/` with its OFL license) and Geist Mono (from the `geist` package).
 
 ## Running locally
 

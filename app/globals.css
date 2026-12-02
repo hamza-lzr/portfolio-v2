@@ -96,6 +96,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   font-feature-settings: "calt", "kern", "liga", "ss03";
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
