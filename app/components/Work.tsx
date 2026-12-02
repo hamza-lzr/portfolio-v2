@@ -65,7 +65,7 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
             );
             const visual = (
               <div className="project-visual">
-                <ProjectDiagram project={project} />
+                <ProjectDiagram project={project} lang={lang} />
               </div>
             );
             return (

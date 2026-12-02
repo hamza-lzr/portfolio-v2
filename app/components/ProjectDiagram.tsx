@@ -1,15 +1,19 @@
 import Image from "next/image";
 import { ArrowRight, Building2, Database, Globe, LayoutPanelLeft, Server, ShieldCheck, UserRound } from "lucide-react";
-import type { ProjectItem } from "../content";
+import type { Language, ProjectItem } from "../content";
+import { badgesScreens } from "../work-media";
+import { AppWindow } from "./AppWindow";
 
 /** A small system diagram per project, drawn with keycap nodes. */
-export function ProjectDiagram({ project }: { project: ProjectItem }) {
+export function ProjectDiagram({ project, lang }: { project: ProjectItem; lang: Language }) {
+  const first = badgesScreens[0];
   const visual = project.visual;
 
   if (visual.kind === "migration") {
     const a = visual.architecture;
     return (
-      <figure className="diagram" aria-label={visual.label}>
+      <AppWindow title={visual.label}>
+      <div className="diagram" role="img" aria-label={visual.label}>
         <div className="migration">
           <div className="migration-col">
             <span className="eyebrow">{a.before}</span>
@@ -41,7 +45,8 @@ export function ProjectDiagram({ project }: { project: ProjectItem }) {
             {a.database}
           </div>
         </div>
-      </figure>
+      </div>
+      </AppWindow>
     );
   }
 
@@ -52,7 +57,8 @@ export function ProjectDiagram({ project }: { project: ProjectItem }) {
       { icon: Building2, ...visual.spaces.backOffice },
     ];
     return (
-      <figure className="diagram" aria-label={visual.label}>
+      <AppWindow title={visual.label}>
+      <div className="diagram" role="img" aria-label={visual.label}>
         <div className="spaces">
           {spaces.map(({ icon: Icon, title, detail }) => (
             <div className="node" key={title}>
@@ -77,21 +83,14 @@ export function ProjectDiagram({ project }: { project: ProjectItem }) {
             </div>
           </div>
         </div>
-      </figure>
+      </div>
+      </AppWindow>
     );
   }
 
   return (
-    <figure className="shot">
-      <div className="shot-bar" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <span>/demos/badges</span>
-      </div>
-      {visual.image && (
-        <Image src={visual.image} alt={visual.imageAlt ?? visual.label} width={1363} height={936} sizes="(max-width: 820px) 100vw, 600px" />
-      )}
-    </figure>
+    <AppWindow title={first.path}>
+      <Image src={first.src} alt={first.alt[lang]} width={1363} height={815} sizes="(max-width: 820px) 100vw, 600px" />
+    </AppWindow>
   );
 }

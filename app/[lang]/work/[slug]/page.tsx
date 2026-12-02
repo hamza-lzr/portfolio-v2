@@ -13,6 +13,8 @@ import { HeroArt } from "../../../components/HeroArt";
 import { HeroParallax } from "../../../components/HeroParallax";
 import { Nav } from "../../../components/Nav";
 import { ProjectDiagram } from "../../../components/ProjectDiagram";
+import { ScreenGallery } from "../../../components/ScreenGallery";
+import { badgesScreens } from "../../../work-media";
 import { Reveal } from "../../../components/Reveal";
 import { Facts } from "../../../components/Work";
 import { GithubIcon, LogoTile } from "../../../components/icons";
@@ -111,10 +113,11 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <div className="shell">
             <div className="study-body">
               <div className="card card--lg study-visual" data-reveal>
-                <p className="eyebrow">{project.visual.label}</p>
-                <div style={{ marginTop: 20 }}>
-                  <ProjectDiagram project={project} />
-                </div>
+                {slug === "airport-badges" ? (
+                  <ScreenGallery screens={badgesScreens} lang={lang} caption={project.visual.label} />
+                ) : (
+                  <ProjectDiagram project={project} lang={lang} />
+                )}
               </div>
 
               <section className="card card--lg study-section" aria-labelledby="flow-title" data-reveal>
