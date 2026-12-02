@@ -203,7 +203,7 @@ export const contentEn: PortfolioContent = {
     "label": "About",
     "sectionTitle": "About me.",
     "eyebrow": "Background",
-    "leadBio": "I’m a software engineer with experience building Java and React applications. As a techno-functional consultant at Perenity Software, I work with business applications and Oracle SQL. I’m especially interested in fintech and how software supports capital markets operations.",
+    "leadBio": "I’m a software engineer with experience building Java and React applications. At Perenity Software, I’m a techno-functional consultant: I integrate Manar, Perenity’s capital markets software suite, for clients. I’m especially interested in fintech and how software supports capital markets operations.",
     "focusTags": [
       "Java / Spring Boot",
       "React / TypeScript",
@@ -232,7 +232,7 @@ export const contentEn: PortfolioContent = {
         "company": "Perenity Software",
         "location": "Casablanca",
         "dates": "Oct 2026 – present",
-        "headline": "Business applications · Currently onboarding.",
+        "headline": "Integrating Manar, a capital markets software suite, for clients.",
         "achievements": [],
         "technologies": []
       },
@@ -485,13 +485,13 @@ export const contentEn: PortfolioContent = {
   "contact": {
     "label": "Contact",
     "title": "Get in touch.",
-    "description": "To discuss my Java/React projects or business applications, email me.",
+    "description": "To discuss my Java/React projects or capital markets software, email me.",
     "githubLabel": "GitHub",
     "linkedinLabel": "LinkedIn",
     "availabilityLabel": "Now",
     "resumesTitle": "My CV",
     "resumeJava": "Software engineering / Java",
-    "resumeConsulting": "Consulting / business applications"
+    "resumeConsulting": "Techno-functional consulting"
   },
   "footer": {
     "role": "Software engineering · Java / React / SQL"
@@ -544,7 +544,7 @@ export const contentFr: PortfolioContent = {
     "label": "À propos",
     "sectionTitle": "À propos.",
     "eyebrow": "Parcours",
-    "leadBio": "Je suis ingénieur logiciel et j’ai développé des applications en Java et React. Chez Perenity Software, je travaille avec des applications métier et Oracle SQL en tant que consultant technico-fonctionnel. Je m’intéresse à la fintech, notamment aux logiciels utilisés dans les opérations de marché.",
+    "leadBio": "Je suis ingénieur logiciel et j’ai développé des applications en Java et React. Chez Perenity Software, je suis consultant technico-fonctionnel : j’intègre Manar, la suite logicielle de Perenity pour les marchés financiers, chez les clients. Je m’intéresse à la fintech, notamment aux logiciels utilisés dans les opérations de marché.",
     "focusTags": [
       "Java / Spring Boot",
       "React / TypeScript",
@@ -573,7 +573,7 @@ export const contentFr: PortfolioContent = {
         "company": "Perenity Software",
         "location": "Casablanca",
         "dates": "Oct 2026 – présent",
-        "headline": "Applications métier · En phase d’intégration.",
+        "headline": "Intégration de Manar, suite logicielle pour les marchés financiers, chez les clients.",
         "achievements": [],
         "technologies": []
       },
@@ -826,13 +826,13 @@ export const contentFr: PortfolioContent = {
   "contact": {
     "label": "Contact",
     "title": "Échangeons.",
-    "description": "Pour échanger sur mes projets Java/React ou les applications métier, écrivez-moi.",
+    "description": "Pour échanger sur mes projets Java/React ou les logiciels des marchés financiers, écrivez-moi.",
     "githubLabel": "GitHub",
     "linkedinLabel": "LinkedIn",
     "availabilityLabel": "Aujourd’hui",
     "resumesTitle": "Mes CV",
     "resumeJava": "Développement / Java",
-    "resumeConsulting": "Conseil / applications métier"
+    "resumeConsulting": "Conseil technico-fonctionnel"
   },
   "footer": {
     "role": "Ingénierie logicielle · Java / React / SQL"

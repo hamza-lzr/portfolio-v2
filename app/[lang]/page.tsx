@@ -5,7 +5,7 @@ import { ogImage } from "../lib/og";
 
 const title = "Hamza Lazaar — Ingénieur logiciel | Java, React & SQL";
 const description =
-  "Hamza Lazaar, ingénieur logiciel à Casablanca. Java, React, Oracle SQL et applications métier.";
+  "Hamza Lazaar, ingénieur logiciel à Casablanca. Java, React, Oracle SQL et logiciels des marchés financiers.";
 
 export const metadata: Metadata = {
   title,

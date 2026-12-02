@@ -9,7 +9,7 @@ export const siteUrl =
 
 const title = "Hamza Lazaar — Software Engineer | Java, React & SQL";
 const description =
-  "Hamza Lazaar, software engineer in Casablanca. Java, React, Oracle SQL and business applications.";
+  "Hamza Lazaar, software engineer in Casablanca. Java, React, Oracle SQL and capital markets software.";
 
 /** Shared by both root layouts: English at /, and /[lang] for /fr and the case studies. */
 export const siteMetadata: Metadata = {
