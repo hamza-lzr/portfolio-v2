@@ -66,6 +66,8 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   const otherLang: Language = lang === "fr" ? "en" : "fr";
   const demoLink = study.links?.find(link => !link.url.startsWith("http"));
   const sourceLinks = study.links?.filter(link => link.url.startsWith("http")) ?? [];
+  // Back to this project's card on the homepage.
+  const backHref = `${home}#project-${slug}`;
   const nextSlug = studySlugs[(studySlugs.indexOf(slug) + 1) % studySlugs.length];
   const nextProject = content.projects.items.find(item => item.slug === nextSlug);
 
@@ -78,14 +80,14 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             <HeroArt compact />
             <HeroParallax />
             <div className="shell">
-              <a className="study-back" href={`${home}#project-${slug}`}>
-                <ArrowLeft size={15} aria-hidden="true" />
+              <a className="btn btn-ghost study-back" href={backHref}>
+                <ArrowLeft size={16} aria-hidden="true" />
                 {t.back}
               </a>
               <div className="study-head">
                 <div className="study-company">
                   {project.company && <LogoTile company={project.company} logo={project.companyLogo} />}
-                  <p className="eyebrow">{study.company}</p>
+                  <p className="study-company-name">{study.company}</p>
                 </div>
                 <h1>{presentation.title}</h1>
                 <p className="study-role meta-strip">
@@ -204,18 +206,24 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                 <p>{study.boundary}</p>
               </div>
 
-              {nextProject && (
-                <a className="card card--lg next-study" href={`/${lang}/work/${nextSlug}`} data-reveal>
-                  <div>
-                    <p className="eyebrow">{t.next}</p>
-                    <h2>{nextProject.name}</h2>
-                    <p style={{ marginTop: 6, fontSize: 14 }}>{nextProject.company}</p>
-                  </div>
-                  <span className="icon-circle" aria-hidden="true">
-                    <ArrowRight size={18} />
-                  </span>
+              <nav className="study-end" aria-label={t.endNav} data-reveal>
+                <a className="btn btn-ghost study-back" href={backHref}>
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  {t.back}
                 </a>
-              )}
+                {nextProject && (
+                  <a className="card card--lg next-study" href={`/${lang}/work/${nextSlug}`}>
+                    <div>
+                      <p className="eyebrow">{t.next}</p>
+                      <h2>{nextProject.name}</h2>
+                      <p className="next-study-company">{nextProject.company}</p>
+                    </div>
+                    <span className="icon-circle" aria-hidden="true">
+                      <ArrowRight size={18} />
+                    </span>
+                  </a>
+                )}
+              </nav>
             </div>
           </div>
         </article>

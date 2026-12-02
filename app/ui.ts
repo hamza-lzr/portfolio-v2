@@ -39,7 +39,8 @@ export const ui = {
     navCvLabel: "Download my CV (PDF, in French)",
     footer: { built: "Built with Next.js", backToTop: "Back to top" },
     study: {
-      back: "All projects",
+      back: "Back to projects",
+      endNav: "More case studies",
       contribution: "My contribution",
       details: "Implementation details",
       source: "Source code",
@@ -84,7 +85,8 @@ export const ui = {
     navCvLabel: "Télécharger mon CV (PDF)",
     footer: { built: "Réalisé avec Next.js", backToTop: "Haut de page" },
     study: {
-      back: "Tous les projets",
+      back: "Retour aux projets",
+      endNav: "Autres études de cas",
       contribution: "Mon travail",
       details: "Détails de réalisation",
       source: "Code source",

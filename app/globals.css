@@ -2139,20 +2139,6 @@ details.role[open] .role-chevron {
   height: 70%;
 }
 
-.study-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-ash);
-  transition: color 160ms ease;
-}
-
-.study-back:hover {
-  color: var(--color-pure-white);
-}
-
 .study-head {
   position: relative;
   z-index: 1;
@@ -3663,5 +3649,74 @@ details.role[open] .role-chevron {
 @media (max-width: 960px) {
   .project--featured {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Case studies: a clear way back, and readable secondary text
+   ========================================================================== */
+.study-back {
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  font-size: 14px;
+}
+
+.study-back svg {
+  transition: transform 160ms ease;
+}
+
+.study-back:hover svg {
+  transform: translateX(-3px);
+}
+
+/* Client line under the logo: readable text, not a tiny uppercase label. */
+.study-company-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-ash);
+}
+
+/* Role and dates: same size and grey as the client line; the pipe separators stay. */
+.study-role.meta-strip {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--color-ash);
+}
+
+.facts dt,
+.node small {
+  font-size: 13px;
+  color: var(--color-ash);
+}
+
+.flow-step p {
+  font-size: 14px;
+}
+
+.next-study-company {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-ash);
+}
+
+/* End of a case study: back to the list, or on to the next one. */
+.study-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.study-end .next-study {
+  align-self: stretch;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .study-back {
+    min-height: 44px;
   }
 }
