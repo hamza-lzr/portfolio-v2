@@ -7,6 +7,7 @@ import { workPresentation } from "../../../work-presentation";
 import { ogImage } from "../../../lib/og";
 import { homePath } from "../../../lib/paths";
 import { ui } from "../../../ui";
+import { accentFor } from "../../../accents";
 import { Contact } from "../../../components/Contact";
 import { Footer } from "../../../components/Footer";
 import { HeroArt } from "../../../components/HeroArt";
@@ -75,7 +76,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
     <div id="top">
       <Nav lang={lang} anchorBase={home} altHref={`/${otherLang}/work/${slug}`} />
       <main id="content" tabIndex={-1}>
-        <article>
+        <article data-accent={accentFor(slug)}>
           <header className="study-hero">
             <HeroArt compact />
             <HeroParallax />
@@ -212,7 +213,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                   {t.back}
                 </a>
                 {nextProject && (
-                  <a className="card card--lg next-study" href={`/${lang}/work/${nextSlug}`}>
+                  <a className="card card--lg next-study" href={`/${lang}/work/${nextSlug}`} data-accent={accentFor(nextSlug)}>
                     <div>
                       <p className="eyebrow">{t.next}</p>
                       <h2>{nextProject.name}</h2>

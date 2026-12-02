@@ -1,6 +1,7 @@
 import type React from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import type { Language, PortfolioContent } from "../content";
+import { accentFor } from "../accents";
 import { ui } from "../ui";
 import { workPresentation } from "../work-presentation";
 import { LogoTile } from "./icons";
@@ -73,6 +74,7 @@ export function Work({ lang, content }: { lang: Language; content: PortfolioCont
                 key={project.slug}
                 id={`project-${project.slug}`}
                 className={`card card--lg project${project.featured ? " project--featured" : ""}`}
+                data-accent={accentFor(project.slug)}
                 aria-labelledby={`project-${project.slug}-title`}
                 data-reveal
                 style={{ "--i": project.featured ? 0 : index - 1 } as React.CSSProperties}

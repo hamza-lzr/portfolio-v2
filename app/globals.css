@@ -3764,3 +3764,134 @@ details.role[open] .role-chevron {
     min-height: 44px;
   }
 }
+
+/* ==========================================================================
+   Color identity: one accent per project (blue, coral, green), never on text.
+   It tints the project's card, the inside of its window and its case-study page.
+   ========================================================================== */
+[data-accent="blue"] {
+  --accent: 86 194 255;
+}
+
+[data-accent="coral"] {
+  --accent: 255 99 99;
+}
+
+[data-accent="green"] {
+  --accent: 89 212 153;
+}
+
+/* 1. Window chrome: the familiar three lights, slightly softened for the dark frame. */
+.app-window-bar i:nth-of-type(1) {
+  background: #ff5f57;
+}
+
+.app-window-bar i:nth-of-type(2) {
+  background: #febc2e;
+}
+
+.app-window-bar i:nth-of-type(3) {
+  background: #28c840;
+}
+
+.app-window-bar i {
+  opacity: 0.85;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. Inside the window: the rebuilt system is lit in the project's color, the legacy side stays grey. */
+[data-accent] .diagram {
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(var(--accent) / 0.13), transparent 60%),
+    radial-gradient(80% 70% at 0% 100%, rgb(var(--accent) / 0.05), transparent 70%),
+    var(--color-void-black);
+}
+
+[data-accent] .diagram::before {
+  background-image: radial-gradient(rgb(var(--accent) / 0.16) 1px, transparent 1px);
+}
+
+/* Icon chips on live nodes (dashed legacy nodes keep a plain grey glyph). */
+[data-accent] .diagram .node:not(.node--dashed) > svg,
+[data-accent] .layers .node > svg {
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgb(var(--accent) / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.22);
+  color: rgb(var(--accent));
+}
+
+/* The key node: a 2px bar in the accent, like the palette's selected row. */
+[data-accent] .node--key {
+  box-shadow: var(--shadow-key), inset 2px 0 0 rgb(var(--accent));
+}
+
+[data-accent] .signal::after {
+  background-image: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.16), transparent);
+}
+
+[data-accent] .migration-arrow {
+  color: rgb(var(--accent) / 0.85);
+}
+
+[data-accent] .migration-arrow::before,
+[data-accent] .migration-arrow::after {
+  background: linear-gradient(to bottom, transparent, rgb(var(--accent) / 0.45), transparent);
+}
+
+[data-accent] .migration-db {
+  background: rgb(var(--accent) / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.22);
+}
+
+[data-accent] .spaces-connector {
+  border-color: rgb(var(--accent) / 0.35);
+}
+
+[data-accent] .spaces-connector::after {
+  background: rgb(var(--accent) / 0.35);
+}
+
+/* 3. Project identity: a faint wash in the card's corner, the same color as its window. */
+.project[data-accent],
+.next-study[data-accent] {
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgb(var(--accent) / 0.07), transparent 70%),
+    var(--color-ink);
+}
+
+.next-study[data-accent]:hover {
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgb(var(--accent) / 0.12), transparent 70%),
+    var(--color-obsidian);
+}
+
+/* Case study: the hero's wash takes the project's color; the coral light bars stay. */
+[data-accent] .study-hero .hero-art::before {
+  background:
+    radial-gradient(60% 46% at 50% 26%, rgb(var(--accent) / 0.3) 0%, rgb(var(--accent) / 0.06) 62%, transparent 100%),
+    radial-gradient(30% 24% at 50% 20%, rgb(var(--accent) / 0.16) 0%, transparent 100%);
+}
+
+/* Step numbers sit in a small accent chip; the text stays white. */
+[data-accent] .flow-step .mono {
+  align-self: flex-start;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgb(var(--accent) / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.22);
+  color: var(--color-pure-white);
+}
+
+[data-accent] .flow-step:not(:last-child)::after {
+  background: linear-gradient(to right, rgb(var(--accent) / 0.5), rgb(var(--accent) / 0.12));
+}
+
+[data-accent] .layer-link {
+  background: rgb(var(--accent) / 0.4);
+}
+
+[data-accent] .screen-tab[aria-pressed="true"] {
+  box-shadow: var(--shadow-key), inset 0 0 0 1px rgb(var(--accent) / 0.55);
+}

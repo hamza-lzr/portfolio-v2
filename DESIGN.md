@@ -33,3 +33,11 @@ The full style reference used for this design: tokens, components and do's/don't
 
 - Full-screen and centered, as in the design file: status pill, 64px name over a 56px title, summary, two Mist buttons side by side, then the Geist Mono meta line.
 - The live command palette sits below the copy and crests the fold over the horizon, then tilts up as it scrolls in. Phones keep a left-aligned hero with a search field instead.
+
+## Color identity (one accent per project)
+
+- Each project owns one accent from the design file's palette: Maaloumati → Info Blue `#56c2ff`, Airport badges → Coral `#ff6363`, Ralydev → Success Green `#59d499`. Mapping in `app/accents.ts`, applied with `data-accent`.
+- The accent tints surfaces, never text, links or buttons: a faint wash in the project card's corner, the inside of its window (wash, dotted grid, icon chips on live nodes, a 2px bar on the key node), the case-study hero wash, step-number chips and connectors.
+- Legacy or "before" elements stay grey, so the color also tells the story.
+- Window chrome uses the three familiar title-bar lights.
+- One accent per surface: the "next case study" card carries the next project's color, inside the current page.

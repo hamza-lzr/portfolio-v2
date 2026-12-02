@@ -35,7 +35,7 @@ export function ProjectDiagram({ project, lang }: { project: ProjectItem; lang: 
               <LayoutPanelLeft size={16} aria-hidden="true" />
               <span>{a.interface}</span>
             </div>
-            <div className="node">
+            <div className="node node--key">
               <Server size={16} aria-hidden="true" />
               <span>{a.api}</span>
             </div>
@@ -73,7 +73,7 @@ export function ProjectDiagram({ project, lang }: { project: ProjectItem; lang: 
         <div className="spaces-bus">
           <div className="spaces-connector" aria-hidden="true" />
           <div className="spaces-stack">
-            <div className="node signal">
+            <div className="node node--key signal">
               <Server size={16} aria-hidden="true" />
               <span>{visual.api}</span>
             </div>
