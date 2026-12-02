@@ -656,14 +656,31 @@ svg.lucide {
   }
 }
 
-/* In the nav the initials type in once on load, then the cursor keeps blinking. */
+/* In the nav the initials type in on load, stay for about 9 seconds, are erased like a backspace,
+   then type in again: a 10-second loop. The cursor blinks throughout. */
 .nav .brand-mark-text {
   width: 2ch;
-  animation: brand-type 360ms steps(2, end) 350ms both;
+  animation: brand-type 10s linear infinite both;
 }
 
 @keyframes brand-type {
-  from {
+  0% {
+    width: 0;
+    animation-timing-function: step-end;
+  }
+  3.5% {
+    width: 0;
+    animation-timing-function: steps(2, end);
+  }
+  7.1% {
+    width: 2ch;
+    animation-timing-function: step-end;
+  }
+  96.4% {
+    width: 2ch;
+    animation-timing-function: steps(2, end);
+  }
+  100% {
     width: 0;
   }
 }

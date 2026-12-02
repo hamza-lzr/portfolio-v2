@@ -48,5 +48,5 @@ The full style reference used for this design: tokens, components and do's/don't
 
 ## Brand mark
 
-- "HL" in Geist Mono followed by a coral text cursor, on a dark keycap tile (`app/components/BrandMark.tsx`). In the nav the initials type in once on load, then the cursor blinks; both stop under `prefers-reduced-motion`.
+- "HL" in Geist Mono followed by a coral text cursor, on a dark keycap tile (`app/components/BrandMark.tsx`). In the nav the initials type in on load and retype every 10 seconds (erased like a backspace first), while the cursor blinks; both stop under `prefers-reduced-motion`.
 - Used in the nav, footer, command-menu footer, favicon (`app/icon.svg`, static) and the social preview image. Not Raycast's diamond: the design file's look, not its identity.
