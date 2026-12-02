@@ -45,3 +45,8 @@ The full style reference used for this design: tokens, components and do's/don't
 ## Never
 
 - No colored accent bar on the side of a rounded box (left-border stripes, glowing side bars on selected rows). Emphasis comes from a tinted icon well or a surface wash instead.
+
+## Brand mark
+
+- "HL" in Geist Mono followed by a coral text cursor, on a dark keycap tile (`app/components/BrandMark.tsx`). In the nav the initials type in once on load, then the cursor blinks; both stop under `prefers-reduced-motion`.
+- Used in the nav, footer, command-menu footer, favicon (`app/icon.svg`, static) and the social preview image. Not Raycast's diamond: the design file's look, not its identity.

@@ -1,6 +1,7 @@
 import type { Language, PortfolioContent } from "../content";
 import { ui } from "../ui";
 import { GithubIcon, LinkedinIcon } from "./icons";
+import { BrandMark } from "./BrandMark";
 
 export function Footer({ lang, content }: { lang: Language; content: PortfolioContent }) {
   const t = ui[lang].footer;
@@ -10,7 +11,7 @@ export function Footer({ lang, content }: { lang: Language; content: PortfolioCo
       <div className="shell footer-inner">
         <div>
           <span className="brand">
-            <span className="brand-mark" aria-hidden="true" />
+            <BrandMark />
             {personalInfo.name}
           </span>
           <p className="footer-role">{content.footer.role}</p>

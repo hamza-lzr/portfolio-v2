@@ -8,6 +8,7 @@ import { rememberLanguage } from "../lib/language";
 import { useIsApple } from "../lib/platform";
 import { cvFiles, ui } from "../ui";
 import { CommandPalette, type PaletteProps } from "./CommandPalette";
+import { BrandMark } from "./BrandMark";
 
 export const OPEN_PALETTE_EVENT = "palette:open";
 
@@ -100,8 +101,8 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
       <a className="skip-link" href="#content">{t.skipLink}</a>
       <div className="nav-wrap">
         <header className="nav">
-          <a className="brand" href={homePath(lang)} aria-label="Hamza Lazaar — home">
-            <span className="brand-mark" aria-hidden="true" />
+          <a className="brand" href={homePath(lang)}>
+            <BrandMark />
             Hamza Lazaar
           </a>
           <nav aria-label="Primary">

@@ -7,6 +7,7 @@ import type { Language } from "../content";
 import { buildPaletteItems, filterItems, groupOrder, type PaletteItem } from "../lib/palette-items";
 import { rememberLanguage } from "../lib/language";
 import { ui } from "../ui";
+import { BrandMark } from "./BrandMark";
 
 export interface PaletteProps {
   lang: Language;
@@ -269,7 +270,7 @@ export function CommandPalette({
       </div>
       <div className="palette-footer">
         <span className="palette-footer-brand" aria-live="polite">
-          <span className="brand-mark" aria-hidden="true" />
+          <BrandMark />
           {toast ? <span className="palette-toast">{toast}</span> : <span>{variant === "inline" ? t.tryIt : "Hamza Lazaar"}</span>}
         </span>
         <span className="palette-keys" aria-hidden="true">
