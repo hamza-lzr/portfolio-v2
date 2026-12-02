@@ -3051,50 +3051,23 @@ details.role[open] .role-chevron {
   align-items: center;
 }
 
-@media (min-width: 1200px) {
+/* Full-screen centered hero (design file): the copy fills the first screen,
+   the palette's window crests the fold over the horizon and tilts up as it scrolls in. */
+@media (min-width: 641px) {
   .hero {
-    padding-top: 152px;
+    padding-top: 0;
   }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: 64px;
-    text-align: left;
-  }
-  /* Positioned above the palette's horizon, which would otherwise paint over the copy. */
   .hero-copy {
-    position: relative;
-    z-index: 1;
-    align-items: flex-start;
-  }
-  .hero h1 {
-    font-size: clamp(50px, 3.9vw, 60px);
-  }
-  .hero-summary {
-    max-width: 500px;
-  }
-  .hero-actions {
-    justify-content: flex-start;
+    justify-content: center;
+    min-height: calc(100svh - 200px);
+    min-height: max(560px, calc(100svh - 200px));
+    padding: 120px 0 48px;
   }
   .hero-palette {
-    max-width: none;
     margin-top: 0;
   }
   .hero-palette .palette-list {
     height: 320px;
-  }
-  .hero {
-    padding-bottom: 56px;
-  }
-  .hero-palette .horizon {
-    display: none;
-  }
-  .hero-floor {
-    display: block;
-  }
-  #projects.section {
-    padding-top: 96px;
   }
 }
 
@@ -3197,20 +3170,6 @@ details.role[open] .role-chevron {
     grid-template-columns: 1fr 1fr;
     width: 100%;
   }
-}
-
-/* The hero's floor: above the art, below the content, with its crest just under both columns. */
-.hero-floor {
-  display: none;
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 0;
-  z-index: 0;
-}
-
-.hero-floor .horizon {
-  top: -36px;
-  width: max(3200px, 220vw);
 }
 
 /* Diagram effects run only while their card is on screen. */

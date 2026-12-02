@@ -9,8 +9,9 @@ import { Horizon } from "./Horizon";
 import { PaletteLauncher } from "./PaletteLauncher";
 
 /**
- * Wide screens: copy on the left, the live palette on the right, so the work starts high on the page.
- * Tablets: one centered column. Phones: left-aligned, with a search field instead of the inline palette.
+ * Design file hero: a full-screen, centered headline with two neutral buttons and a mono meta line,
+ * then the live command palette rising over the horizon at the fold (the App Window Mockup).
+ * Phones: left-aligned, with a search field instead of the inline palette.
  */
 export function Hero({ lang, content, altHref }: { lang: Language; content: PortfolioContent; altHref: string }) {
   const t = ui[lang];
@@ -38,24 +39,26 @@ export function Hero({ lang, content, altHref }: { lang: Language; content: Port
               {content.hero.viewProjects}
               <ArrowDown size={15} aria-hidden="true" />
             </a>
-            <a className="btn btn-ghost" href="#contact">
+            <a className="btn btn-primary" href="#contact">
               <Mail size={15} aria-hidden="true" />
               {content.hero.getInTouch}
             </a>
           </div>
-          <div className="hero-launcher enter" style={{ "--d": 4 } as React.CSSProperties}>
+          <p className="meta-strip hero-meta enter" style={{ "--d": 4 } as React.CSSProperties}>
+            <span>{content.personalInfo.location}</span>
+            {t.heroMeta.map(item => (
+              <span key={item}>{item}</span>
+            ))}
+          </p>
+          <div className="hero-launcher enter" style={{ "--d": 5 } as React.CSSProperties}>
             <Horizon />
             <PaletteLauncher label={t.palette.placeholder} />
           </div>
         </div>
-        <div className="hero-palette enter" style={{ "--d": 4 } as React.CSSProperties}>
+        <div className="hero-palette enter" style={{ "--d": 5 } as React.CSSProperties}>
           <Horizon />
           <CommandPalette lang={lang} anchorBase="" altHref={altHref} variant="inline" demo />
         </div>
-      </div>
-      {/* Wide screens: one horizon under both columns instead of one behind the palette. */}
-      <div className="hero-floor">
-        <Horizon />
       </div>
     </section>
   );
