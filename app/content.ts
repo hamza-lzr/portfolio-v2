@@ -197,7 +197,7 @@ export const contentEn: PortfolioContent = {
     "summary": "I’m a computer engineer with a background in software design and business analysis, particularly interested in fintech and capital markets.",
     "viewProjects": "View work",
     "getInTouch": "Get in touch",
-    "downloadCv": "Download CV (FR)"
+    "downloadCv": "Download CV"
   },
   "about": {
     "label": "About",

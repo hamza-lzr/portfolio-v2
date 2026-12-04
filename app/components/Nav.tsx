@@ -144,7 +144,7 @@ export function Nav({ lang, anchorBase, altHref }: PaletteProps) {
               {t.switchLanguageShort}
               <span className="sr-only"> – {t.switchLanguage}</span>
             </a>
-            <a className="btn btn-primary btn-sm nav-cv" href={cvFiles.java} download title={t.navCvLabel}>
+            <a className="btn btn-primary btn-sm nav-cv" href={cvFiles[lang].java} download title={t.navCvLabel}>
               <FileDown size={14} aria-hidden="true" />
               {t.navCv}
               <span className="sr-only"> – {t.navCvLabel}</span>

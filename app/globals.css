@@ -3507,7 +3507,7 @@ details.role[open] .role-chevron {
   }
 }
 
-/* The "CV (FR)" tag never breaks; only the label beside it wraps. */
+/* The "CV" tag never breaks; only the label beside it wraps. */
 .cv-tag {
   flex: none;
   white-space: nowrap;

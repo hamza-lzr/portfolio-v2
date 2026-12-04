@@ -20,12 +20,12 @@ export function Contact({ lang, content, className = "" }: { lang: Language; con
           <CopyButton value={personalInfo.email} label={t.copy} copiedLabel={t.copied} />
         </div>
         <nav className="contact-actions" aria-label={contact.resumesTitle}>
-          <a className="btn btn-primary" href={cvFiles.java} download>
+          <a className="btn btn-primary" href={cvFiles[lang].java} download>
             <FileDown size={15} aria-hidden="true" />
             <span className="cv-tag">{t.cv}</span>
             {contact.resumeJava}
           </a>
-          <a className="btn btn-ghost" href={cvFiles.consulting} download>
+          <a className="btn btn-ghost" href={cvFiles[lang].consulting} download>
             <FileDown size={15} aria-hidden="true" />
             <span className="cv-tag">{t.cv}</span>
             {contact.resumeConsulting}

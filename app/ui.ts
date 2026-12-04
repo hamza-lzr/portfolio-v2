@@ -22,8 +22,8 @@ export const ui = {
       copyEmail: "Copy email address",
       copied: "Email copied",
       emailMe: "Send an email",
-      cvJava: "Download CV (FR) · Java / full-stack",
-      cvConsulting: "Download CV (FR) · Consulting",
+      cvJava: "Download CV · Java / full-stack",
+      cvConsulting: "Download CV · Consulting",
       github: "GitHub profile",
       linkedin: "LinkedIn profile",
       demo: "Try the airport badges demo",
@@ -34,9 +34,9 @@ export const ui = {
     experience: { eyebrow: "Experience", more: "Details" },
     writing: { eyebrow: "Writing", badge: "AI" },
     about: { eyebrow: "About", stackTitle: "Tools I use." },
-    contact: { eyebrow: "Contact", copy: "Copy", copied: "Copied", resumesFormat: "PDF · French", cv: "CV (FR)" },
-    navCv: "CV (FR)",
-    navCvLabel: "Download my CV (PDF, in French)",
+    contact: { eyebrow: "Contact", copy: "Copy", copied: "Copied", resumesFormat: "PDF · English", cv: "CV" },
+    navCv: "CV",
+    navCvLabel: "Download my CV (PDF)",
     footer: { built: "Built with Next.js", backToTop: "Back to top" },
     study: {
       back: "Back to projects",
@@ -98,7 +98,14 @@ export const ui = {
 
 export type Ui = (typeof ui)["en"];
 
+/** Each language links to the CV written in it. */
 export const cvFiles = {
-  java: "/cv/Hamza_LAZAAR_CV_Java_FullStack.pdf",
-  consulting: "/cv/Hamza_LAZAAR_CV_Conseil_Applications.pdf",
-} as const;
+  en: {
+    java: "/cv/Hamza_LAZAAR_Resume_Java_FullStack.pdf",
+    consulting: "/cv/Hamza_LAZAAR_Resume_Techno-Functional_Consultant.pdf",
+  },
+  fr: {
+    java: "/cv/Hamza_LAZAAR_CV_Java_FullStack.pdf",
+    consulting: "/cv/Hamza_LAZAAR_CV_Conseil_Applications.pdf",
+  },
+} as const satisfies Record<Language, { java: string; consulting: string }>;

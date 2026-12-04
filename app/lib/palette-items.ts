@@ -77,8 +77,8 @@ export function buildPaletteItems(lang: Language, { anchorBase, altHref }: { anc
   const actions: PaletteItem[] = [
     { id: "act-copy-email", title: p.copyEmail, subtitle: content.personalInfo.email, group: "actions", kind: "action", icon: Copy, action: "copy-email", keywords: "email mail clipboard copy" },
     { id: "act-email", title: p.emailMe, subtitle: content.personalInfo.email, group: "actions", kind: "action", icon: Mail, href: `mailto:${content.personalInfo.email}`, keywords: "email mail contact" },
-    { id: "act-cv-java", title: p.cvJava, subtitle: "PDF", group: "actions", kind: "download", icon: FileDown, href: cvFiles.java, download: true, keywords: "cv resume java spring react download pdf" },
-    { id: "act-cv-consulting", title: p.cvConsulting, subtitle: "PDF", group: "actions", kind: "download", icon: FileDown, href: cvFiles.consulting, download: true, keywords: "cv resume consulting conseil download pdf" },
+    { id: "act-cv-java", title: p.cvJava, subtitle: "PDF", group: "actions", kind: "download", icon: FileDown, href: cvFiles[lang].java, download: true, keywords: "cv resume java spring react download pdf" },
+    { id: "act-cv-consulting", title: p.cvConsulting, subtitle: "PDF", group: "actions", kind: "download", icon: FileDown, href: cvFiles[lang].consulting, download: true, keywords: "cv resume consulting conseil download pdf" },
     { id: "act-demo", title: p.demo, subtitle: "Royal Air Maroc", group: "actions", kind: "action", icon: AppWindow, href: `/demos/badges/demo.html?lang=${lang}#/admin/requests`, keywords: "badge demo live airport ram" },
     { id: "act-lang", title: p.language, subtitle: other.toUpperCase(), group: "actions", kind: "action", icon: Languages, href: altHref, setsLang: other, keywords: "language langue english français french anglais" },
   ];
